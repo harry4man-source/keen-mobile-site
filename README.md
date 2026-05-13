@@ -22,6 +22,10 @@ npm run dev
 npm run build
 ```
 
+## Deployment target
+
+This site is intended to deploy to Amazon S3 behind CloudFront, with GitHub Actions handling build, sync, and cache invalidation on pushes to `main`.
+
 ## AWS deployment model
 
 This project is designed to deploy the built `dist/` folder to an S3 bucket behind CloudFront.
