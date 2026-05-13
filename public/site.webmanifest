@@ -1,0 +1,9 @@
+{
+  "name": "Keen",
+  "short_name": "Keen",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#10131a",
+  "theme_color": "#39d05d",
+  "icons": []
+}
