@@ -30,6 +30,15 @@ export function SupportPage() {
       </section>
 
       <section className="content-card">
+        <p className="section-kicker accent-creative">Account deletion</p>
+        <p>
+          Keen includes in-app controls for account deactivation and permanent account deletion. If you need deletion
+          guidance or you cannot access the app, use the instructions at <a href="/data-deletion">/data-deletion</a>{' '}
+          or email support directly.
+        </p>
+      </section>
+
+      <section className="content-card">
         <p className="section-kicker accent-explore">Common topics</p>
         <div className="faq-list">
           <div>

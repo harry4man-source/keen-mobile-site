@@ -1,5 +1,6 @@
 import { Route, Routes } from 'react-router-dom';
 import { SiteLayout } from './components/SiteLayout';
+import { DataDeletionPage } from './pages/DataDeletionPage';
 import { HomePage } from './pages/HomePage';
 import { PrivacyPage } from './pages/PrivacyPage';
 import { SupportPage } from './pages/SupportPage';
@@ -10,6 +11,7 @@ export function App() {
     <SiteLayout>
       <Routes>
         <Route path="/" element={<HomePage />} />
+        <Route path="/data-deletion" element={<DataDeletionPage />} />
         <Route path="/support" element={<SupportPage />} />
         <Route path="/privacy" element={<PrivacyPage />} />
         <Route path="/terms" element={<TermsPage />} />

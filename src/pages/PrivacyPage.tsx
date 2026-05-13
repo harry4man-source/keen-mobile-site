@@ -5,7 +5,9 @@ export function PrivacyPage() {
         <p className="eyebrow">Privacy</p>
         <h2>Privacy policy</h2>
         <p>
-          This is a starter privacy page for Keen. Replace the content below with your final legal copy before public launch.
+          This page summarises the kinds of data Keen processes in order to provide profile, social discovery,
+          messaging, group, event, and availability features. For support or deletion help, contact{' '}
+          <a href="mailto:support@keen-mobile-app.com">support@keen-mobile-app.com</a>.
         </p>
       </section>
 
@@ -29,7 +31,15 @@ export function PrivacyPage() {
       </section>
 
       <section className="content-card">
-        <p className="section-kicker accent-creative">Questions</p>
+        <p className="section-kicker accent-creative">Deletion and account control</p>
+        <p>
+          Keen provides in-app options to deactivate your account or permanently delete your account and associated
+          data. You can also review the public deletion instructions at <a href="/data-deletion">/data-deletion</a>.
+        </p>
+      </section>
+
+      <section className="content-card">
+        <p className="section-kicker accent-eat">Questions</p>
         <p>Privacy-related questions can be sent to support@keen-mobile-app.com.</p>
       </section>
     </div>

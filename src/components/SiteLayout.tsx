@@ -17,6 +17,7 @@ export function SiteLayout({ children }: PropsWithChildren) {
         <nav className="site-nav" aria-label="Primary">
           <NavLink to="/">Home</NavLink>
           <NavLink to="/support">Support</NavLink>
+          <NavLink to="/data-deletion">Data deletion</NavLink>
           <NavLink to="/privacy">Privacy</NavLink>
           <NavLink to="/terms">Terms</NavLink>
         </nav>
@@ -29,6 +30,7 @@ export function SiteLayout({ children }: PropsWithChildren) {
         </div>
         <div className="footer-links">
           <a href="mailto:support@keen-mobile-app.com">support@keen-mobile-app.com</a>
+          <NavLink to="/data-deletion">Data deletion</NavLink>
           <span>keen-mobile-app.com</span>
         </div>
       </footer>
