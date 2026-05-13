@@ -1,46 +1,48 @@
 export function SupportPage() {
   return (
     <div className="page-stack narrow-stack">
-      <section className="content-card">
+      <section className="content-card hero-subcard">
         <p className="eyebrow">Support</p>
         <h2>How to get help with Keen</h2>
         <p>
-          If you are having trouble with the app, account access, invitations, notifications, or availability settings,
-          use the details below.
+          Use this page for support and troubleshooting relating to the Keen mobile app, including friendships, groups,
+          notifications, availability, and event flows.
         </p>
       </section>
 
       <section className="grid grid-two">
-        <article className="info-card">
-          <h3>Contact support</h3>
+        <article className="info-card feature-card">
+          <p className="section-kicker accent-active">Contact</p>
+          <h3>Reach support directly</h3>
           <p>Email: support@keen-mobile-app.com</p>
           <p>Suggested response target: within 2 business days.</p>
         </article>
-        <article className="info-card">
-          <h3>When reporting a bug</h3>
+        <article className="info-card feature-card">
+          <p className="section-kicker accent-eat">Bug reports</p>
+          <h3>Include useful detail</h3>
           <ul>
             <li>Describe what you were trying to do.</li>
             <li>Include your device model and OS version.</li>
-            <li>Include screenshots if helpful.</li>
-            <li>Mention whether the issue happened on mobile app or backend-driven feature.</li>
+            <li>Attach screenshots if they help explain the issue.</li>
+            <li>Mention whether the issue involved events, messages, groups, or availability.</li>
           </ul>
         </article>
       </section>
 
       <section className="content-card">
-        <h3>Common topics</h3>
+        <p className="section-kicker accent-explore">Common topics</p>
         <div className="faq-list">
           <div>
             <h4>Notifications not arriving</h4>
-            <p>Check the in-app notification settings and confirm push permissions are enabled in iOS settings.</p>
+            <p>Check in-app notification settings and confirm iOS notification permissions are enabled.</p>
           </div>
           <div>
-            <h4>Friend requests or invites missing</h4>
-            <p>Open the relevant Friends, Groups, or Messages notification areas and refresh the app.</p>
+            <h4>Friend requests or group invites missing</h4>
+            <p>Open the Friends, Groups, or Messages notification areas and refresh the app before reporting the issue.</p>
           </div>
           <div>
             <h4>Availability or event issues</h4>
-            <p>Include the date, time, and whether the item is one-off or recurring when contacting support.</p>
+            <p>Include the date, time, and whether the item was one-off or recurring when contacting support.</p>
           </div>
         </div>
       </section>

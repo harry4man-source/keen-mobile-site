@@ -6,15 +6,15 @@ export function SiteLayout({ children }: PropsWithChildren) {
     <div className="site-shell">
       <header className="site-header">
         <div className="brand-lockup">
-          <div className="brand-mark" aria-hidden="true">
-            K
+          <div className="brand-mark-wrap" aria-hidden="true">
+            <img src="/keen-mark.svg" alt="" className="brand-mark" />
           </div>
           <div>
             <p className="eyebrow">Keen Mobile App</p>
             <h1>Keen</h1>
           </div>
         </div>
-        <nav className="site-nav">
+        <nav className="site-nav" aria-label="Primary">
           <NavLink to="/">Home</NavLink>
           <NavLink to="/support">Support</NavLink>
           <NavLink to="/privacy">Privacy</NavLink>
@@ -23,8 +23,14 @@ export function SiteLayout({ children }: PropsWithChildren) {
       </header>
       <main className="site-main">{children}</main>
       <footer className="site-footer">
-        <p>Keen helps people find each other for spontaneous plans, events, and shared availability.</p>
-        <p>support@keen-mobile-app.com</p>
+        <div>
+          <p className="footer-title">Keen</p>
+          <p>Keen helps people find each other for spontaneous plans, events, and shared availability.</p>
+        </div>
+        <div className="footer-links">
+          <a href="mailto:support@keen-mobile-app.com">support@keen-mobile-app.com</a>
+          <span>keen-mobile-app.com</span>
+        </div>
       </footer>
     </div>
   );

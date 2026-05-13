@@ -3,49 +3,87 @@ import { Link } from 'react-router-dom';
 export function HomePage() {
   return (
     <div className="page-stack">
-      <section className="hero-card">
+      <section className="hero-card hero-card-home">
         <div className="hero-copy">
           <p className="eyebrow">Plan less. Do more.</p>
-          <h2>Support, trust, and product information for Keen.</h2>
+          <h2>Support and trust information for the Keen app.</h2>
           <p className="lead">
-            Use this site for app support, privacy information, terms, and key links required for App Store listing.
+            Keen is built for spontaneous plans, events, and shared availability. This site is the public home for app support,
+            privacy, and key links used in App Store listing.
           </p>
           <div className="hero-actions">
             <Link className="button button-primary" to="/support">
-              Get support
+              Open support
             </Link>
             <Link className="button button-secondary" to="/privacy">
-              View privacy policy
+              Privacy policy
             </Link>
           </div>
         </div>
-        <div className="hero-panel">
-          <div className="stat-card">
-            <span>App Store Support URL</span>
+        <div className="hero-panel hero-panel-showcase">
+          <div className="showcase-card showcase-card-primary">
+            <span>Support URL</span>
             <strong>keen-mobile-app.com/support</strong>
+            <p>App Store support destination for users who need help with invites, availability, notifications, and events.</p>
           </div>
-          <div className="stat-card">
-            <span>Marketing URL</span>
-            <strong>keen-mobile-app.com</strong>
+          <div className="showcase-grid">
+            <div className="mini-card accent-explore">
+              <span>People</span>
+              <strong>Live connections</strong>
+            </div>
+            <div className="mini-card accent-active">
+              <span>Availability</span>
+              <strong>Current and scheduled</strong>
+            </div>
+            <div className="mini-card accent-eat">
+              <span>Events</span>
+              <strong>One-off and recurring</strong>
+            </div>
+            <div className="mini-card accent-creative">
+              <span>Trust</span>
+              <strong>Privacy and terms</strong>
+            </div>
           </div>
         </div>
       </section>
 
       <section className="grid grid-three">
-        <article className="info-card">
-          <h3>Support</h3>
-          <p>Answers to common questions, bug reporting instructions, and contact details.</p>
-          <Link to="/support">Open support</Link>
+        <article className="info-card feature-card">
+          <p className="section-kicker accent-active">Support</p>
+          <h3>Help users quickly</h3>
+          <p>Simple support instructions, bug-report guidance, and contact details tailored for App Store review and real users.</p>
+          <Link to="/support">View support</Link>
         </article>
-        <article className="info-card">
-          <h3>Privacy</h3>
-          <p>How Keen handles account data, location data, and notifications.</p>
-          <Link to="/privacy">Open privacy</Link>
+        <article className="info-card feature-card">
+          <p className="section-kicker accent-explore">Privacy</p>
+          <h3>Cover core data use</h3>
+          <p>Explain how Keen handles profile content, location-aware features, messaging, and notification preferences.</p>
+          <Link to="/privacy">View privacy</Link>
         </article>
-        <article className="info-card">
-          <h3>Terms</h3>
-          <p>Usage expectations, acceptable behaviour, and service conditions.</p>
-          <Link to="/terms">Open terms</Link>
+        <article className="info-card feature-card">
+          <p className="section-kicker accent-eat">Terms</p>
+          <h3>Set expectations clearly</h3>
+          <p>Define acceptable use, account responsibilities, and how the service should be used respectfully.</p>
+          <Link to="/terms">View terms</Link>
+        </article>
+      </section>
+
+      <section className="grid grid-two">
+        <article className="content-card">
+          <p className="section-kicker accent-creative">Why this site exists</p>
+          <h3>One public place for trust and support.</h3>
+          <p>
+            The mobile app is where the product lives. This site keeps the public-facing information lightweight, stable, and easy to
+            link from the App Store and future marketing channels.
+          </p>
+        </article>
+        <article className="content-card">
+          <p className="section-kicker accent-explore">Primary links</p>
+          <div className="link-list">
+            <Link to="/support">Support page</Link>
+            <Link to="/privacy">Privacy policy</Link>
+            <Link to="/terms">Terms of use</Link>
+          </div>
         </article>
       </section>
     </div>
