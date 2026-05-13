@@ -32,9 +32,10 @@ This project is designed to deploy the built `dist/` folder to an S3 bucket behi
 
 Expected GitHub Actions secrets:
 
-- `AWS_ROLE_ARN`
+- `AWS_ACCESS_KEY_ID`
+- `AWS_SECRET_ACCESS_KEY`
 - `AWS_REGION`
 - `S3_BUCKET`
 - `CLOUDFRONT_DISTRIBUTION_ID`
 
-The workflow assumes GitHub OIDC with an IAM role trusted by GitHub Actions.
+The current workflow uses AWS access keys in GitHub Actions to upload the built site to S3 and invalidate the CloudFront distribution after each deploy.
