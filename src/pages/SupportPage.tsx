@@ -14,7 +14,7 @@ export function SupportPage() {
         <article className="info-card feature-card">
           <p className="section-kicker accent-active">Contact</p>
           <h3>Reach support directly</h3>
-          <p>Email: support@keen-mobile-app.com</p>
+          <p>Email: info@ijrhservices.co.uk</p>
           <p>Suggested response target: within 2 business days.</p>
         </article>
         <article className="info-card feature-card">

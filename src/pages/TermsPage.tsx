@@ -28,7 +28,7 @@ export function TermsPage() {
 
       <section className="content-card">
         <p className="section-kicker accent-explore">Contact</p>
-        <p>Questions about these terms can be sent to support@keen-mobile-app.com.</p>
+        <p>Questions about these terms can be sent to info@ijrhservices.co.uk.</p>
       </section>
     </div>
   );

@@ -7,7 +7,7 @@ export function PrivacyPage() {
         <p>
           This page summarises the kinds of data Keen processes in order to provide profile, social discovery,
           messaging, group, event, and availability features. For support or deletion help, contact{' '}
-          <a href="mailto:support@keen-mobile-app.com">support@keen-mobile-app.com</a>.
+          <a href="mailto:info@ijrhservices.co.uk">info@ijrhservices.co.uk</a>.
         </p>
       </section>
 
@@ -40,7 +40,7 @@ export function PrivacyPage() {
 
       <section className="content-card">
         <p className="section-kicker accent-eat">Questions</p>
-        <p>Privacy-related questions can be sent to support@keen-mobile-app.com.</p>
+        <p>Privacy-related questions can be sent to info@ijrhservices.co.uk.</p>
       </section>
     </div>
   );

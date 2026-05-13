@@ -29,7 +29,7 @@ export function SiteLayout({ children }: PropsWithChildren) {
           <p>Keen helps people find each other for spontaneous plans, events, and shared availability.</p>
         </div>
         <div className="footer-links">
-          <a href="mailto:support@keen-mobile-app.com">support@keen-mobile-app.com</a>
+          <a href="mailto:info@ijrhservices.co.uk">info@ijrhservices.co.uk</a>
           <NavLink to="/data-deletion">Data deletion</NavLink>
           <span>keen-mobile-app.com</span>
         </div>

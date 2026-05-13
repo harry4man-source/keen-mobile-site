@@ -37,7 +37,7 @@ export function DataDeletionPage() {
           <p className="section-kicker accent-explore">Need help?</p>
           <p>
             If you cannot access the app, or if you need help with deletion, contact{' '}
-            <a href="mailto:support@keen-mobile-app.com">support@keen-mobile-app.com</a>.
+            <a href="mailto:info@ijrhservices.co.uk">info@ijrhservices.co.uk</a>.
           </p>
           <p>
             Include the email address connected to your Keen account and state whether you want help with deactivation
