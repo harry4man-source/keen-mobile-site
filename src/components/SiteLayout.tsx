@@ -6,10 +6,9 @@ import {
   SignedIn,
   SignedOut,
   UserButton,
-  useUser,
 } from '@clerk/clerk-react';
 import { NavLink } from 'react-router-dom';
-import { formatRoleLabel, getUserRole, hasClerkAuth } from '../lib/auth';
+import { hasClerkAuth } from '../lib/auth';
 
 function HeaderAccountControls() {
   if (!hasClerkAuth) {
@@ -38,22 +37,18 @@ function HeaderAccountControls() {
 }
 
 function SignedInHeaderMeta() {
-  const { user } = useUser();
-  const role = getUserRole(user?.publicMetadata as Record<string, unknown> | undefined);
-
   return (
-    <>
-      <NavLink to="/account" className="button button-secondary site-auth-button">
-        Account
+    <div className="site-signed-in-controls">
+      <NavLink to="/account" className="site-account-summary site-account-link">
+        <UserButton afterSignOutUrl="/" appearance={{ elements: { avatarBox: 'site-user-avatar' } }} />
+        <span className="site-account-link-label">Account</span>
       </NavLink>
-      <span className="site-role-badge">{formatRoleLabel(role)}</span>
-      <UserButton afterSignOutUrl="/" appearance={{ elements: { avatarBox: 'site-user-avatar' } }} />
       <SignOutButton>
         <button type="button" className="button button-secondary site-auth-button">
           Sign out
         </button>
       </SignOutButton>
-    </>
+    </div>
   );
 }
 
@@ -61,26 +56,26 @@ export function SiteLayout({ children }: PropsWithChildren) {
   return (
     <div className="site-shell">
       <header className="site-header">
-        <div className="brand-lockup">
-          <div className="brand-mark-wrap" aria-hidden="true">
-            <img src="/K_no_background.png" alt="" className="brand-mark" />
+        <div className="site-header-top-row">
+          <div className="brand-lockup">
+            <div className="brand-mark-wrap" aria-hidden="true">
+              <img src="/K_no_background.png" alt="" className="brand-mark" />
+            </div>
+            <div>
+              <p className="eyebrow">Keen Mobile App</p>
+              <h1>Keen</h1>
+            </div>
           </div>
-          <div>
-            <p className="eyebrow">Keen Mobile App</p>
-            <h1>Keen</h1>
-          </div>
-        </div>
-        <div className="site-header-right">
-          <nav className="site-nav" aria-label="Primary">
-            <NavLink to="/">Home</NavLink>
-            <NavLink to="/support">Support</NavLink>
-            <NavLink to="/feedback">Feedback</NavLink>
-            <NavLink to="/data-deletion">Data deletion</NavLink>
-            <NavLink to="/privacy">Privacy</NavLink>
-            <NavLink to="/terms">Terms</NavLink>
-          </nav>
           <HeaderAccountControls />
         </div>
+        <nav className="site-nav" aria-label="Primary">
+          <NavLink to="/">Home</NavLink>
+          <NavLink to="/support">Support</NavLink>
+          <NavLink to="/feedback">Feedback</NavLink>
+          <NavLink to="/data-deletion">Data deletion</NavLink>
+          <NavLink to="/privacy">Privacy</NavLink>
+          <NavLink to="/terms">Terms</NavLink>
+        </nav>
       </header>
       <main className="site-main">{children}</main>
       <footer className="site-footer">

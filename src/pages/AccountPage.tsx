@@ -9,22 +9,42 @@ function AccountSummary() {
   }
 
   const role = getUserRole(user.publicMetadata as Record<string, unknown> | undefined);
+  const primaryEmail = user.primaryEmailAddress?.emailAddress ?? 'No primary email';
+  const joinedAt = user.createdAt
+    ? new Intl.DateTimeFormat('en-GB', {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric',
+      }).format(user.createdAt)
+    : null;
 
   return (
     <section className="content-card account-summary-card">
-      <p className="section-kicker accent-active">Account</p>
       <div className="account-summary-grid">
-        <div>
+        <div className="account-summary-main">
+          <p className="section-kicker accent-active">Account</p>
           <h2>Manage your Keen website account</h2>
           <p>
-            Update your profile, email addresses, password, and connected sign-in methods here.
+            Update your profile, email addresses, password, and connected sign-in methods from one place.
           </p>
+          <div className="account-meta-row">
+            <div className="account-meta-pill">
+              <span>Email</span>
+              <strong>{primaryEmail}</strong>
+            </div>
+            {joinedAt ? (
+              <div className="account-meta-pill">
+                <span>Joined</span>
+                <strong>{joinedAt}</strong>
+              </div>
+            ) : null}
+          </div>
         </div>
         <div className="account-role-panel" aria-label="Account role">
           <span className="account-role-label">Role</span>
           <strong>{formatRoleLabel(role)}</strong>
           <p>
-            Admin access can be driven from Clerk metadata. Set <code>publicMetadata.role</code> to values such as
+            Admin access is driven from Clerk metadata. Set <code>publicMetadata.role</code> to values such as
             <code> admin</code> or <code>standard</code>.
           </p>
         </div>
@@ -60,9 +80,28 @@ export function AccountPage() {
       </SignedOut>
       <SignedIn>
         <AccountSummary />
-        <section className="content-card account-profile-card">
-          <UserProfile routing="path" path="/account" />
-        </section>
+        <div className="account-management-grid">
+          <section className="content-card account-sidebar-card">
+            <p className="section-kicker">Sections</p>
+            <h3>Profile and security</h3>
+            <p>
+              Use the account tools here to manage your details, connected sign-in methods, and password settings.
+            </p>
+            <div className="account-sidebar-list">
+              <div className="account-sidebar-item">
+                <strong>Profile</strong>
+                <span>Image, name, and core account details.</span>
+              </div>
+              <div className="account-sidebar-item">
+                <strong>Security</strong>
+                <span>Email addresses, password, and linked sign-in methods.</span>
+              </div>
+            </div>
+          </section>
+          <section className="content-card account-profile-card">
+            <UserProfile routing="path" path="/account" />
+          </section>
+        </div>
       </SignedIn>
     </div>
   );
