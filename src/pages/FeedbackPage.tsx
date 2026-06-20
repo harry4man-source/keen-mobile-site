@@ -1,6 +1,9 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 
-const API_BASE_URL = (import.meta.env.VITE_FEEDBACK_API_BASE_URL as string | undefined)?.trim() || 'http://127.0.0.1:8000';
+const API_BASE_URL =
+  (import.meta.env.VITE_API_BASE_URL as string | undefined)?.trim() ||
+  (import.meta.env.VITE_FEEDBACK_API_BASE_URL as string | undefined)?.trim() ||
+  'http://127.0.0.1:4000';
 const GENERAL_FEATURE = 'General / open feedback';
 
 type FeedbackMode = 'structured' | 'open' | 'bug';
@@ -22,6 +25,13 @@ type StructuredQuestion = {
 type FeatureQuestions = {
   feature: string;
   questions: StructuredQuestion[];
+};
+
+type LinkedFeedbackUser = {
+  firstName: string | null;
+  lastName: string | null;
+  email: string | null;
+  profilePic: string | null;
 };
 
 function question(
@@ -166,6 +176,10 @@ async function request(path: string, options: RequestInit): Promise<unknown> {
 }
 
 export function FeedbackPage() {
+  const feedbackToken =
+    typeof window !== 'undefined'
+      ? new URLSearchParams(window.location.search).get('token')?.trim() ?? ''
+      : '';
   const [mode, setMode] = useState<FeedbackMode>('structured');
   const [feature, setFeature] = useState('');
   const [answers, setAnswers] = useState<Record<string, string>>({});
@@ -184,8 +198,31 @@ export function FeedbackPage() {
   const [error, setError] = useState('');
   const [confirmed, setConfirmed] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [linkedUser, setLinkedUser] = useState<LinkedFeedbackUser | null>(null);
 
   const config = useMemo(() => FEATURE_QUESTIONS.find((item) => item.feature === feature) ?? null, [feature]);
+
+  useEffect(() => {
+    if (!feedbackToken) return;
+    let active = true;
+
+    void request(`/api/feedback/link-context?token=${encodeURIComponent(feedbackToken)}`, {
+      method: 'GET',
+    })
+      .then((response) => {
+        if (!active) return;
+        const payload = response as { user?: LinkedFeedbackUser };
+        setLinkedUser(payload.user ?? null);
+      })
+      .catch(() => {
+        if (!active) return;
+        setLinkedUser(null);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [feedbackToken]);
 
   function clearMessages() {
     setStatus('');
@@ -236,10 +273,10 @@ export function FeedbackPage() {
           ...classifyAnswer(item, answer),
         };
       });
-      await request('/analyze', {
+      await request('/api/feedback/structured', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ feedbacks, top_phrases: 8 }),
+        body: JSON.stringify({ feedbackToken, feedbacks }),
       });
       setAnswers({});
       setComment('');
@@ -262,8 +299,9 @@ export function FeedbackPage() {
       const formData = new FormData();
       formData.set('text', openText);
       formData.set('feature_area', openFeature || GENERAL_FEATURE);
+      if (feedbackToken) formData.set('feedbackToken', feedbackToken);
       if (openScreenshot) formData.set('screenshot', openScreenshot);
-      await request('/feedback/open', { method: 'POST', body: formData });
+      await request('/api/feedback/open', { method: 'POST', body: formData });
       setOpenText('');
       setOpenFeature('');
       setOpenScreenshot(null);
@@ -289,9 +327,10 @@ export function FeedbackPage() {
       formData.set('feature', bugFeature);
       formData.set('severity', bugSeverity);
       formData.set('reproducibility', bugReproducibility);
+      if (feedbackToken) formData.set('feedbackToken', feedbackToken);
       if (bugSteps.trim()) formData.set('reproduction_steps', bugSteps);
       if (bugScreenshot) formData.set('screenshot', bugScreenshot);
-      await request('/feedback/bug-report', { method: 'POST', body: formData });
+      await request('/api/feedback/bug-report', { method: 'POST', body: formData });
       setBugTitle('');
       setBugDescription('');
       setBugFeature('');
@@ -315,13 +354,22 @@ export function FeedbackPage() {
         <div className="hero-copy">
           <p className="eyebrow">Help shape Keen</p>
           <h2>Send feedback from one dedicated page.</h2>
-          <p className="lead">Choose structured questions, open feedback, or a bug report. This page posts directly into the feedback-forum backend, so the product team can review patterns and screenshots in one place.</p>
+          <p className="lead">Choose structured questions, open feedback, or a bug report. This page posts directly into the Keen backend so submissions can be tied back to a signed-in user when they arrive from the app.</p>
+          {linkedUser ? (
+            <p className="lead" style={{ marginTop: 12 }}>
+              Sending feedback as{' '}
+              <strong>
+                {[linkedUser.firstName, linkedUser.lastName].filter(Boolean).join(' ') || linkedUser.email || 'your Keen account'}
+              </strong>
+              .
+            </p>
+          ) : null}
         </div>
         <div className="hero-panel">
           <div className="showcase-card showcase-card-primary">
-            <span>Connected API</span>
-            <strong>{API_BASE_URL}</strong>
-            <p>Set <code>VITE_FEEDBACK_API_BASE_URL</code> before building the site for production.</p>
+            <span>Connected feedback</span>
+            <strong>Keen website to Keen app backend</strong>
+            <p>Feedback from this page is sent directly into Keen so the product team can review issues, suggestions, and screenshots in one place.</p>
           </div>
           <div className="showcase-grid">
             <div className="mini-card accent-active"><span>Mode</span><strong>Structured</strong></div>
