@@ -162,19 +162,6 @@ function questionSource(item: StructuredQuestion): string {
   return 'usability';
 }
 
-async function request(path: string, options: RequestInit): Promise<unknown> {
-  const response = await fetch(`${DEFAULT_API_BASE_URL}${path}`, options);
-  const contentType = response.headers.get('content-type') || '';
-  const body = contentType.includes('application/json') ? await response.json() : null;
-  if (!response.ok) {
-    const detail = Array.isArray((body as { detail?: { msg: string }[] } | null)?.detail)
-      ? ((body as { detail: { msg: string }[] }).detail.map((item) => item.msg).join(' '))
-      : (body as { detail?: string } | null)?.detail;
-    throw new Error(detail || 'We could not submit your feedback.');
-  }
-  return body;
-}
-
 export function FeedbackPage() {
   const queryParams =
     typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
