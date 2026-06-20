@@ -749,16 +749,143 @@ code {
   width: 100%;
 }
 
-.cl-card {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid var(--line);
-  box-shadow: none;
-}
-
 .cl-navbarButton,
 .cl-profileSectionPrimaryButton,
 .cl-formButtonPrimary {
   color: #0c120e;
+}
+
+.site-clerk-backdrop {
+  backdrop-filter: blur(8px);
+  background: rgba(7, 10, 14, 0.74);
+}
+
+.site-clerk-modal {
+  padding: 20px;
+}
+
+.site-clerk-card-box {
+  width: min(100%, 430px);
+}
+
+.site-clerk-card,
+.cl-card {
+  background: rgba(28, 28, 30, 0.96);
+  border: 1px solid var(--line);
+  box-shadow:
+    0 24px 80px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  border-radius: 28px;
+  backdrop-filter: blur(16px);
+}
+
+.site-clerk-title {
+  color: var(--text);
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.site-clerk-subtitle,
+.site-clerk-footer-text,
+.site-clerk-hint,
+.cl-footerActionText,
+.cl-formFieldHintText,
+.cl-identityPreviewText {
+  color: var(--muted);
+}
+
+.site-clerk-social-button,
+.cl-socialButtonsBlockButton {
+  min-height: 48px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: none;
+}
+
+.site-clerk-social-button:hover,
+.cl-socialButtonsBlockButton:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.site-clerk-social-button-text,
+.cl-socialButtonsBlockButtonText {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.site-clerk-divider-line,
+.cl-dividerLine {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.site-clerk-divider-text,
+.cl-dividerText {
+  color: var(--muted);
+}
+
+.site-clerk-label,
+.cl-formFieldLabel {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.site-clerk-input,
+.cl-formFieldInput,
+.cl-otpCodeFieldInput {
+  min-height: 52px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  box-shadow: none;
+}
+
+.site-clerk-input:focus,
+.cl-formFieldInput:focus,
+.cl-otpCodeFieldInput:focus {
+  border-color: rgba(52, 199, 89, 0.5);
+  box-shadow: 0 0 0 3px rgba(52, 199, 89, 0.16);
+}
+
+.site-clerk-primary-button,
+.cl-formButtonPrimary,
+.cl-profileSectionPrimaryButton,
+.cl-navbarButton {
+  min-height: 48px;
+  border-radius: 999px;
+  border: none;
+  background: var(--primary);
+  color: #0c120e;
+  box-shadow: none;
+  font-weight: 800;
+}
+
+.site-clerk-primary-button:hover,
+.cl-formButtonPrimary:hover,
+.cl-profileSectionPrimaryButton:hover,
+.cl-navbarButton:hover {
+  background: #48d86a;
+}
+
+.site-clerk-footer,
+.cl-footer {
+  background: transparent;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.site-clerk-link,
+.cl-footerActionLink,
+.cl-formResendCodeLink {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.site-clerk-error,
+.cl-formFieldErrorText,
+.cl-alertText {
+  color: #ff7a70;
 }
 
 @media (max-width: 900px) {
