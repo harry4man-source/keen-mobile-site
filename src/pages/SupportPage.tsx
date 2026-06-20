@@ -1,6 +1,6 @@
 export function SupportPage() {
   return (
-    <div className="page-stack narrow-stack">
+    <div className="page-stack">
       <section className="content-card hero-subcard">
         <p className="eyebrow">Support</p>
         <h2>How to get help with Keen</h2>

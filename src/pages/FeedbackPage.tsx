@@ -1,0 +1,478 @@
+import { useMemo, useState } from 'react';
+
+const API_BASE_URL = (import.meta.env.VITE_FEEDBACK_API_BASE_URL as string | undefined)?.trim() || 'http://127.0.0.1:8000';
+const GENERAL_FEATURE = 'General / open feedback';
+
+type FeedbackMode = 'structured' | 'open' | 'bug';
+type Sentiment = 'positive' | 'neutral' | 'negative';
+type ImpactLevel = 'low' | 'medium' | 'high';
+
+type StructuredQuestion = {
+  id: string;
+  text: string;
+  options: string[];
+  issueType: string;
+  source?: string;
+  positiveAnswers?: string[];
+  negativeAnswers?: string[];
+  mediumAnswers?: string[];
+  highImpactAnswers?: string[];
+};
+
+type FeatureQuestions = {
+  feature: string;
+  questions: StructuredQuestion[];
+};
+
+function question(
+  id: string,
+  text: string,
+  options: string[],
+  issueType: string,
+  source: string,
+  positiveAnswers: string[] = [],
+  negativeAnswers: string[] = [],
+  mediumAnswers: string[] = [],
+  highImpactAnswers: string[] = [],
+): StructuredQuestion {
+  return { id, text, options, issueType, source, positiveAnswers, negativeAnswers, mediumAnswers, highImpactAnswers };
+}
+
+const FEATURE_QUESTIONS: FeatureQuestions[] = [
+  {
+    feature: 'Sign up',
+    questions: [
+      question('signup-easy', 'Was sign up easy to complete?', ['Yes', 'Somewhat', 'No'], 'onboarding/sign up', 'usability', ['Yes'], ['No'], ['Somewhat']),
+      question('signup-personal', 'Did any part of sign up feel too personal or unnecessary?', ['No', 'A little', 'Yes'], 'privacy/location sharing', 'privacy', ['No'], [], ['A little'], ['Yes']),
+      question('signup-bugs', 'Did you experience any bugs or errors during sign up?', ['No', 'Yes'], 'bugs/crashes/errors', 'bug', ['No'], [], [], ['Yes']),
+    ],
+  },
+  {
+    feature: 'Walkthrough / onboarding',
+    questions: [
+      question('onboarding-understand', 'After the walkthrough, did you understand what KEEN is for?', ['Yes', 'Somewhat', 'No'], 'onboarding/sign up', 'value', ['Yes'], ['No'], ['Somewhat']),
+      question('onboarding-unclear', 'Did the walkthrough leave any feature unclear?', ['No', 'A little', 'Yes'], 'onboarding/sign up', 'friction', ['No'], ['Yes'], ['A little']),
+    ],
+  },
+  {
+    feature: 'Profile page',
+    questions: [
+      question('profile-richer', 'Would richer profiles help you decide who to make plans with?', ['Yes', 'Maybe', 'No'], 'friends/social', 'social', ['Yes'], ['No'], ['Maybe']),
+      question('profile-useful', 'What would make profiles more useful?', ['More photos', 'Interests', 'Availability', 'Mutual friends', 'Short bio', 'Nothing'], 'friends/social', 'value'),
+    ],
+  },
+  {
+    feature: 'Map page',
+    questions: [
+      question('map-find-something', 'Could you find something you would actually want to do?', ['Yes', 'Maybe', 'No'], 'map/discovery', 'value', ['Yes'], ['No'], ['Maybe']),
+      question('map-location-comfort', 'Did anything about location sharing make you uncomfortable?', ['No', 'A little', 'Yes'], 'privacy/location sharing', 'privacy', ['No'], [], ['A little'], ['Yes']),
+      question('map-nearby-awareness', 'Did the map help you understand what was happening near you?', ['Yes', 'Somewhat', 'No'], 'map/discovery', 'value', ['Yes'], ['No'], ['Somewhat']),
+    ],
+  },
+  {
+    feature: 'Filter / search page',
+    questions: [
+      question('filters-narrow', 'Did the filters help you narrow down what you were looking for?', ['Yes', 'Somewhat', 'No'], 'filters/search', 'value', ['Yes'], ['No'], ['Somewhat']),
+      question('filters-easy', 'Were the search filters easy to use?', ['Yes', 'Somewhat', 'No'], 'filters/search', 'usability', ['Yes'], ['No'], ['Somewhat']),
+      question('filters-most-useful', 'Which filter would be most useful to add or improve?', ['Distance', 'Time', 'Activity type', 'Group size', 'Age range', 'Cost', 'Vibe'], 'filters/search', 'value'),
+    ],
+  },
+  {
+    feature: 'Activity preferences / What are you KEEN for',
+    questions: [
+      question('keen-for-easy', 'Was it easy to choose what you are KEEN for?', ['Yes', 'Somewhat', 'No'], 'activity preferences', 'usability', ['Yes'], ['No'], ['Somewhat']),
+      question('keen-for-relevant', 'Did the activity options feel relevant to what you actually do socially?', ['Yes', 'Somewhat', 'No'], 'activity preferences', 'value', ['Yes'], ['No'], ['Somewhat']),
+      question('keen-for-category', 'Which activity category needs improving most?', ['Active', 'Food & drink', 'Creative', 'Entertainment', 'Explore', 'Other', 'None'], 'activity preferences', 'value'),
+    ],
+  },
+  {
+    feature: 'Create event page',
+    questions: [
+      question('create-event-clear', 'Was it clear how to create a plan/event?', ['Yes', 'Somewhat', 'No'], 'event creation/planning', 'usability', ['Yes'], ['No'], ['Somewhat']),
+      question('create-event-personal-use', 'Would you personally create a plan using KEEN?', ['Yes', 'Maybe', 'No'], 'event creation/planning', 'market_fit', ['Yes'], [], ['Maybe'], ['No']),
+    ],
+  },
+  {
+    feature: 'Create availability page',
+    questions: [
+      question('availability-easy', 'Was it easy to show when you are available?', ['Yes', 'Somewhat', 'No'], 'calendar/scheduling', 'usability', ['Yes'], ['No'], ['Somewhat']),
+      question('availability-comfort', 'Would you be comfortable sharing your availability with others?', ['Yes', 'Maybe', 'No'], 'privacy/location sharing', 'privacy', ['Yes'], [], ['Maybe'], ['No']),
+    ],
+  },
+  {
+    feature: 'Group pages',
+    questions: [
+      question('groups-join-plan', 'Would group pages make you more likely to join a plan?', ['Yes', 'Maybe', 'No'], 'friends/social', 'social', ['Yes'], ['No'], ['Maybe']),
+      question('groups-enough-information', 'Did the group page give you enough information to decide whether to join?', ['Yes', 'Somewhat', 'No'], 'friends/social', 'value', ['Yes'], ['No'], ['Somewhat']),
+    ],
+  },
+  {
+    feature: 'Messaging',
+    questions: [
+      question('messaging-expect', 'Would you expect to message people before joining or creating a plan?', ['Yes', 'Maybe', 'No'], 'messaging/chat', 'social', ['Yes'], ['No'], ['Maybe']),
+      question('messaging-most-important', 'What messaging feature would matter most?', ['Group chat', '1-to-1 chat', 'Reactions', 'Safety controls', 'I would not use messaging'], 'messaging/chat', 'social'),
+    ],
+  },
+  {
+    feature: 'Notifications',
+    questions: [
+      question('notifications-useful', 'Which notification would be most useful?', ['New nearby plan', 'Friend available', 'Someone joins my plan', 'Plan reminder', 'Message received', 'None'], 'notifications', 'notification'),
+    ],
+  },
+  {
+    feature: 'Overall product / market fit',
+    questions: [
+      question('market-repeat-use', 'After testing KEEN, would you be likely to use it again?', ['Yes', 'Maybe', 'No'], 'market fit', 'market_fit', ['Yes'], [], ['Maybe'], ['No']),
+      question('market-recommend-friend', 'Would you recommend KEEN to a friend if it worked well?', ['Yes', 'Maybe', 'No'], 'market fit', 'market_fit', ['Yes'], ['No'], ['Maybe']),
+      question('market-extra-feature', 'What extra feature would make you more likely to use KEEN?', ['Better filters', 'More people nearby', 'Friend invites', 'Stronger safety controls', 'Better event suggestions', 'Rewards or points', 'Other'], 'market fit', 'market_fit'),
+    ],
+  },
+  {
+    feature: 'Brand / design',
+    questions: [
+      question('brand-look-feel', 'How would you rate the overall look and feel of KEEN?', ['Distinctive and appealing', 'Good but could be sharper', 'Neutral', 'Not quite my style'], 'user interface/design', 'design', ['Distinctive and appealing'], ['Not quite my style'], ['Good but could be sharper', 'Neutral']),
+      question('brand-social-comfort', 'Does KEEN feel like an app you would be comfortable being seen using?', ['Yes', 'Maybe', 'No'], 'user interface/design', 'design', ['Yes'], ['No'], ['Maybe']),
+    ],
+  },
+];
+
+function classifyAnswer(item: StructuredQuestion, answer: string): { sentiment: Sentiment; impact_level: ImpactLevel } {
+  if (item.positiveAnswers?.includes(answer)) return { sentiment: 'positive', impact_level: 'low' };
+  if (item.highImpactAnswers?.includes(answer)) return { sentiment: 'negative', impact_level: 'high' };
+  if (item.negativeAnswers?.includes(answer)) return { sentiment: 'negative', impact_level: 'medium' };
+  if (item.mediumAnswers?.includes(answer)) return { sentiment: 'neutral', impact_level: 'medium' };
+  return { sentiment: 'neutral', impact_level: 'low' };
+}
+
+function questionSource(item: StructuredQuestion): string {
+  if (item.source) return item.source;
+  if (item.issueType === 'privacy/location sharing') return 'privacy';
+  if (item.issueType === 'bugs/crashes/errors') return 'bug';
+  if (/blocker|stop|unclear|missing|too long/i.test(`${item.id} ${item.text}`)) return 'blocker';
+  return 'usability';
+}
+
+async function request(path: string, options: RequestInit): Promise<unknown> {
+  const response = await fetch(`${API_BASE_URL}${path}`, options);
+  const contentType = response.headers.get('content-type') || '';
+  const body = contentType.includes('application/json') ? await response.json() : null;
+  if (!response.ok) {
+    const detail = Array.isArray((body as { detail?: { msg: string }[] } | null)?.detail)
+      ? ((body as { detail: { msg: string }[] }).detail.map((item) => item.msg).join(' '))
+      : (body as { detail?: string } | null)?.detail;
+    throw new Error(detail || 'We could not submit your feedback.');
+  }
+  return body;
+}
+
+export function FeedbackPage() {
+  const [mode, setMode] = useState<FeedbackMode>('structured');
+  const [feature, setFeature] = useState('');
+  const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [comment, setComment] = useState('');
+  const [openText, setOpenText] = useState('');
+  const [openFeature, setOpenFeature] = useState('');
+  const [openScreenshot, setOpenScreenshot] = useState<File | null>(null);
+  const [bugTitle, setBugTitle] = useState('');
+  const [bugDescription, setBugDescription] = useState('');
+  const [bugFeature, setBugFeature] = useState('');
+  const [bugSeverity, setBugSeverity] = useState('');
+  const [bugReproducibility, setBugReproducibility] = useState('');
+  const [bugSteps, setBugSteps] = useState('');
+  const [bugScreenshot, setBugScreenshot] = useState<File | null>(null);
+  const [status, setStatus] = useState('');
+  const [error, setError] = useState('');
+  const [confirmed, setConfirmed] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+
+  const config = useMemo(() => FEATURE_QUESTIONS.find((item) => item.feature === feature) ?? null, [feature]);
+
+  function clearMessages() {
+    setStatus('');
+    setError('');
+    setConfirmed(false);
+  }
+
+  function switchMode(nextMode: FeedbackMode) {
+    setMode(nextMode);
+    clearMessages();
+  }
+
+  function updateAnswer(questionId: string, answer: string) {
+    setAnswers((prev) => ({ ...prev, [questionId]: answer }));
+  }
+
+  async function submitStructured(event: React.FormEvent) {
+    event.preventDefault();
+    clearMessages();
+    if (!config) {
+      setError('Choose a page or feature first.');
+      return;
+    }
+    const answered = config.questions.filter((item) => answers[item.id]);
+    if (answered.length === 0) {
+      setError('Answer at least one question before sending.');
+      return;
+    }
+
+    setSubmitting(true);
+    setStatus('Sending your feedback...');
+    try {
+      const trimmedComment = comment.trim();
+      const feedbacks = answered.map((item) => {
+        const answer = answers[item.id];
+        const combinedText = `Feature: ${config.feature}. Question: ${item.text}. Answer: ${answer}.${trimmedComment ? ` Comment: ${trimmedComment}.` : ''}`;
+        return {
+          feedback_type: 'structured',
+          feature_area: config.feature,
+          question_id: item.id,
+          question_text: item.text,
+          question_source: questionSource(item),
+          answer,
+          issue_type: item.issueType,
+          optional_comment: trimmedComment || null,
+          combined_text: combinedText,
+          text: combinedText,
+          ...classifyAnswer(item, answer),
+        };
+      });
+      await request('/analyze', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ feedbacks, top_phrases: 8 }),
+      });
+      setAnswers({});
+      setComment('');
+      setConfirmed(true);
+      setStatus('');
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : 'We could not submit your feedback. Please try again.');
+      setStatus('');
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  async function submitOpen(event: React.FormEvent) {
+    event.preventDefault();
+    clearMessages();
+    setSubmitting(true);
+    setStatus('Sending your feedback...');
+    try {
+      const formData = new FormData();
+      formData.set('text', openText);
+      formData.set('feature_area', openFeature || GENERAL_FEATURE);
+      if (openScreenshot) formData.set('screenshot', openScreenshot);
+      await request('/feedback/open', { method: 'POST', body: formData });
+      setOpenText('');
+      setOpenFeature('');
+      setOpenScreenshot(null);
+      setConfirmed(true);
+      setStatus('');
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : 'We could not submit your feedback. Please try again.');
+      setStatus('');
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  async function submitBug(event: React.FormEvent) {
+    event.preventDefault();
+    clearMessages();
+    setSubmitting(true);
+    setStatus('Sending your feedback...');
+    try {
+      const formData = new FormData();
+      formData.set('title', bugTitle);
+      formData.set('description', bugDescription);
+      formData.set('feature', bugFeature);
+      formData.set('severity', bugSeverity);
+      formData.set('reproducibility', bugReproducibility);
+      if (bugSteps.trim()) formData.set('reproduction_steps', bugSteps);
+      if (bugScreenshot) formData.set('screenshot', bugScreenshot);
+      await request('/feedback/bug-report', { method: 'POST', body: formData });
+      setBugTitle('');
+      setBugDescription('');
+      setBugFeature('');
+      setBugSeverity('');
+      setBugReproducibility('');
+      setBugSteps('');
+      setBugScreenshot(null);
+      setConfirmed(true);
+      setStatus('');
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : 'We could not submit your feedback. Please try again.');
+      setStatus('');
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  return (
+    <div className="page-stack">
+      <section className="hero-card feedback-hero">
+        <div className="hero-copy">
+          <p className="eyebrow">Help shape Keen</p>
+          <h2>Send feedback from one dedicated page.</h2>
+          <p className="lead">Choose structured questions, open feedback, or a bug report. This page posts directly into the feedback-forum backend, so the product team can review patterns and screenshots in one place.</p>
+        </div>
+        <div className="hero-panel">
+          <div className="showcase-card showcase-card-primary">
+            <span>Connected API</span>
+            <strong>{API_BASE_URL}</strong>
+            <p>Set <code>VITE_FEEDBACK_API_BASE_URL</code> before building the site for production.</p>
+          </div>
+          <div className="showcase-grid">
+            <div className="mini-card accent-active"><span>Mode</span><strong>Structured</strong></div>
+            <div className="mini-card accent-eat"><span>Mode</span><strong>Open feedback</strong></div>
+            <div className="mini-card accent-creative"><span>Mode</span><strong>Bug reports</strong></div>
+            <div className="mini-card accent-explore"><span>Uploads</span><strong>Optional screenshots</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <section className="content-card feedback-page-card">
+        <nav className="feedback-options" aria-label="Feedback type">
+          <button className={`option-card ${mode === 'structured' ? 'active' : ''}`} type="button" onClick={() => switchMode('structured')}>
+            <span className="option-number">01</span>
+            <strong>Specific questions</strong>
+            <small>Share thoughts on a page or feature</small>
+          </button>
+          <button className={`option-card ${mode === 'open' ? 'active' : ''}`} type="button" onClick={() => switchMode('open')}>
+            <span className="option-number">02</span>
+            <strong>Open feedback</strong>
+            <small>Tell us anything that is on your mind</small>
+          </button>
+          <button className={`option-card ${mode === 'bug' ? 'active' : ''}`} type="button" onClick={() => switchMode('bug')}>
+            <span className="option-number">03</span>
+            <strong>Report bug</strong>
+            <small>Let us know when something went wrong</small>
+          </button>
+        </nav>
+
+        {mode === 'structured' ? (
+          <form className="feedback-form" onSubmit={submitStructured}>
+            <div className="form-heading">
+              <p className="eyebrow">Specific questions</p>
+              <h2>Which part of Keen did you use?</h2>
+            </div>
+            <label htmlFor="feature-select">Page or feature</label>
+            <select id="feature-select" value={feature} onChange={(event) => { setFeature(event.target.value); setAnswers({}); }} required>
+              <option value="">Choose a page or feature</option>
+              {FEATURE_QUESTIONS.map((item) => (
+                <option key={item.feature} value={item.feature}>{item.feature}</option>
+              ))}
+            </select>
+            <div className="question-list" aria-live="polite">
+              {!config ? (
+                <p className="empty-state">Choose a page or feature to see its questions.</p>
+              ) : (
+                config.questions.map((item) => (
+                  <fieldset className="question-card" key={item.id}>
+                    <legend>{item.text}</legend>
+                    <div className="answer-options">
+                      {item.options.map((option) => {
+                        const selected = answers[item.id] === option;
+                        return (
+                          <button key={option} type="button" className={`answer-option ${selected ? 'selected' : ''}`} aria-pressed={selected} onClick={() => updateAnswer(item.id, option)}>
+                            {option}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </fieldset>
+                ))
+              )}
+            </div>
+            {config ? (
+              <>
+                <label htmlFor="structured-comment">Optional comment</label>
+                <textarea id="structured-comment" rows={4} placeholder="Add context that applies to your answers" value={comment} onChange={(event) => setComment(event.target.value)} />
+              </>
+            ) : null}
+            <button className="button button-primary feedback-submit" type="submit" disabled={submitting}>
+              {submitting ? 'Sending…' : 'Send answers'}
+            </button>
+          </form>
+        ) : null}
+
+        {mode === 'open' ? (
+          <form className="feedback-form" onSubmit={submitOpen}>
+            <div className="form-heading">
+              <p className="eyebrow">Open feedback</p>
+              <h2>What would you like us to know?</h2>
+            </div>
+            <label htmlFor="open-text">Your feedback</label>
+            <textarea id="open-text" rows={7} required placeholder="Share an idea, concern, or something you enjoyed" value={openText} onChange={(event) => setOpenText(event.target.value)} />
+            <label htmlFor="open-feature">Page or feature <span>Optional</span></label>
+            <select id="open-feature" value={openFeature} onChange={(event) => setOpenFeature(event.target.value)}>
+              <option value="">General feedback</option>
+              {FEATURE_QUESTIONS.map((item) => (
+                <option key={item.feature} value={item.feature}>{item.feature}</option>
+              ))}
+            </select>
+            <label htmlFor="open-screenshot">Screenshot <span>Optional, up to 8 MB</span></label>
+            <input id="open-screenshot" type="file" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" onChange={(event) => setOpenScreenshot(event.target.files?.[0] ?? null)} />
+            <p className="field-help">PNG, JPG, JPEG, or WEBP.</p>
+            <button className="button button-primary feedback-submit" type="submit" disabled={submitting}>
+              {submitting ? 'Sending…' : 'Send feedback'}
+            </button>
+          </form>
+        ) : null}
+
+        {mode === 'bug' ? (
+          <form className="feedback-form" onSubmit={submitBug}>
+            <div className="form-heading">
+              <p className="eyebrow bug-eyebrow">Report bug</p>
+              <h2>Help us understand what happened</h2>
+            </div>
+            <label htmlFor="bug-title">Bug title or short summary</label>
+            <input id="bug-title" type="text" required maxLength={160} placeholder="For example: Map does not load" value={bugTitle} onChange={(event) => setBugTitle(event.target.value)} />
+            <label htmlFor="bug-description">What went wrong?</label>
+            <textarea id="bug-description" rows={5} required placeholder="Tell us what you expected and what happened instead" value={bugDescription} onChange={(event) => setBugDescription(event.target.value)} />
+            <label htmlFor="bug-feature">Which page or feature were you using?</label>
+            <select id="bug-feature" required value={bugFeature} onChange={(event) => setBugFeature(event.target.value)}>
+              <option value="">Choose a page or feature</option>
+              {FEATURE_QUESTIONS.map((item) => (
+                <option key={item.feature} value={item.feature}>{item.feature}</option>
+              ))}
+            </select>
+            <label htmlFor="bug-severity">Severity</label>
+            <select id="bug-severity" required value={bugSeverity} onChange={(event) => setBugSeverity(event.target.value)}>
+              <option value="">Choose severity</option>
+              <option value="Minor">Minor</option>
+              <option value="Annoying">Annoying</option>
+              <option value="Blocking">Blocking</option>
+              <option value="Critical">Critical</option>
+            </select>
+            <label htmlFor="bug-reproducibility">Can you reproduce it?</label>
+            <select id="bug-reproducibility" required value={bugReproducibility} onChange={(event) => setBugReproducibility(event.target.value)}>
+              <option value="">Choose an answer</option>
+              <option value="Yes">Yes</option>
+              <option value="No">No</option>
+              <option value="Not sure">Not sure</option>
+            </select>
+            <label htmlFor="bug-steps">Steps to reproduce <span>Optional</span></label>
+            <textarea id="bug-steps" rows={5} placeholder={"1. Opened the map\n2. Tapped..."} value={bugSteps} onChange={(event) => setBugSteps(event.target.value)} />
+            <label htmlFor="bug-screenshot">Screenshot <span>Optional, up to 8 MB</span></label>
+            <input id="bug-screenshot" type="file" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" onChange={(event) => setBugScreenshot(event.target.files?.[0] ?? null)} />
+            <p className="field-help">PNG, JPG, JPEG, or WEBP.</p>
+            <button className="button button-primary feedback-submit" type="submit" disabled={submitting}>
+              {submitting ? 'Sending…' : 'Send bug report'}
+            </button>
+          </form>
+        ) : null}
+
+        {status ? <p className="status-message" role="status">{status}</p> : null}
+        {error ? <p className="error-message" role="alert">{error}</p> : null}
+        {confirmed ? (
+          <div className="confirmation" role="status">
+            <strong>Thank you.</strong>
+            <span>Your feedback has been sent to the Keen team.</span>
+          </div>
+        ) : null}
+      </section>
+    </div>
+  );
+}

@@ -15,8 +15,8 @@ export function HomePage() {
             <Link className="button button-primary" to="/support">
               Open support
             </Link>
-            <Link className="button button-secondary" to="/privacy">
-              Privacy policy
+            <Link className="button button-secondary" to="/feedback">
+              Send feedback
             </Link>
           </div>
         </div>
@@ -47,12 +47,18 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="grid grid-three">
+      <section className="grid grid-three grid-home-features">
         <article className="info-card feature-card">
           <p className="section-kicker accent-active">Support</p>
           <h3>Help users quickly</h3>
           <p>Simple support instructions, bug-report guidance, and contact details tailored for App Store review and real users.</p>
           <Link to="/support">View support</Link>
+        </article>
+        <article className="info-card feature-card">
+          <p className="section-kicker accent-eat">Feedback</p>
+          <h3>Collect structured product signals</h3>
+          <p>Gather feature feedback, open comments, and bug reports from testers through a dedicated public form.</p>
+          <Link to="/feedback">Open feedback form</Link>
         </article>
         <article className="info-card feature-card">
           <p className="section-kicker accent-explore">Privacy</p>
@@ -81,6 +87,7 @@ export function HomePage() {
           <p className="section-kicker accent-explore">Primary links</p>
           <div className="link-list">
             <Link to="/support">Support page</Link>
+            <Link to="/feedback">Feedback form</Link>
             <Link to="/privacy">Privacy policy</Link>
             <Link to="/terms">Terms of use</Link>
           </div>

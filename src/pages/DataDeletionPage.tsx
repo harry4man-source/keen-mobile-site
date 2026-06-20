@@ -1,6 +1,6 @@
 export function DataDeletionPage() {
   return (
-    <div className="page-stack narrow-stack">
+    <div className="page-stack">
       <section className="content-card hero-subcard">
         <p className="eyebrow">Data deletion</p>
         <h2>How to delete your Keen account and data</h2>

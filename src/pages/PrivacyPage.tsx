@@ -1,6 +1,6 @@
 export function PrivacyPage() {
   return (
-    <div className="page-stack narrow-stack">
+    <div className="page-stack">
       <section className="content-card hero-subcard">
         <p className="eyebrow">Privacy</p>
         <h2>Privacy policy</h2>

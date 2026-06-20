@@ -7,7 +7,7 @@ export function SiteLayout({ children }: PropsWithChildren) {
       <header className="site-header">
         <div className="brand-lockup">
           <div className="brand-mark-wrap" aria-hidden="true">
-            <img src="/keen-mark.svg" alt="" className="brand-mark" />
+            <img src="/K_no_background.png" alt="" className="brand-mark" />
           </div>
           <div>
             <p className="eyebrow">Keen Mobile App</p>
@@ -17,6 +17,7 @@ export function SiteLayout({ children }: PropsWithChildren) {
         <nav className="site-nav" aria-label="Primary">
           <NavLink to="/">Home</NavLink>
           <NavLink to="/support">Support</NavLink>
+          <NavLink to="/feedback">Feedback</NavLink>
           <NavLink to="/data-deletion">Data deletion</NavLink>
           <NavLink to="/privacy">Privacy</NavLink>
           <NavLink to="/terms">Terms</NavLink>

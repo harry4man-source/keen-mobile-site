@@ -1,6 +1,6 @@
 export function TermsPage() {
   return (
-    <div className="page-stack narrow-stack">
+    <div className="page-stack">
       <section className="content-card hero-subcard">
         <p className="eyebrow">Terms</p>
         <h2>Terms of use</h2>
