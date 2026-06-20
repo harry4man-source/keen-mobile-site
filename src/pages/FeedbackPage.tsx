@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 
-const API_BASE_URL =
+const DEFAULT_API_BASE_URL =
   (import.meta.env.VITE_API_BASE_URL as string | undefined)?.trim() ||
   (import.meta.env.VITE_FEEDBACK_API_BASE_URL as string | undefined)?.trim() ||
   'http://127.0.0.1:4000';
@@ -163,7 +163,7 @@ function questionSource(item: StructuredQuestion): string {
 }
 
 async function request(path: string, options: RequestInit): Promise<unknown> {
-  const response = await fetch(`${API_BASE_URL}${path}`, options);
+  const response = await fetch(`${DEFAULT_API_BASE_URL}${path}`, options);
   const contentType = response.headers.get('content-type') || '';
   const body = contentType.includes('application/json') ? await response.json() : null;
   if (!response.ok) {
@@ -176,10 +176,10 @@ async function request(path: string, options: RequestInit): Promise<unknown> {
 }
 
 export function FeedbackPage() {
-  const feedbackToken =
-    typeof window !== 'undefined'
-      ? new URLSearchParams(window.location.search).get('token')?.trim() ?? ''
-      : '';
+  const queryParams =
+    typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
+  const feedbackToken = queryParams?.get('token')?.trim() ?? '';
+  const apiBaseOverride = queryParams?.get('api')?.trim() ?? '';
   const [mode, setMode] = useState<FeedbackMode>('structured');
   const [feature, setFeature] = useState('');
   const [answers, setAnswers] = useState<Record<string, string>>({});
@@ -201,12 +201,29 @@ export function FeedbackPage() {
   const [linkedUser, setLinkedUser] = useState<LinkedFeedbackUser | null>(null);
 
   const config = useMemo(() => FEATURE_QUESTIONS.find((item) => item.feature === feature) ?? null, [feature]);
+  const apiBaseUrl = useMemo(
+    () => apiBaseOverride || DEFAULT_API_BASE_URL,
+    [apiBaseOverride],
+  );
+
+  async function apiRequest(path: string, options: RequestInit): Promise<unknown> {
+    const response = await fetch(`${apiBaseUrl}${path}`, options);
+    const contentType = response.headers.get('content-type') || '';
+    const body = contentType.includes('application/json') ? await response.json() : null;
+    if (!response.ok) {
+      const detail = Array.isArray((body as { detail?: { msg: string }[] } | null)?.detail)
+        ? ((body as { detail: { msg: string }[] }).detail.map((item) => item.msg).join(' '))
+        : (body as { detail?: string } | null)?.detail;
+      throw new Error(detail || 'We could not submit your feedback.');
+    }
+    return body;
+  }
 
   useEffect(() => {
     if (!feedbackToken) return;
     let active = true;
 
-    void request(`/api/feedback/link-context?token=${encodeURIComponent(feedbackToken)}`, {
+    void apiRequest(`/api/feedback/link-context?token=${encodeURIComponent(feedbackToken)}`, {
       method: 'GET',
     })
       .then((response) => {
@@ -222,7 +239,7 @@ export function FeedbackPage() {
     return () => {
       active = false;
     };
-  }, [feedbackToken]);
+  }, [apiBaseUrl, feedbackToken]);
 
   function clearMessages() {
     setStatus('');
@@ -273,7 +290,7 @@ export function FeedbackPage() {
           ...classifyAnswer(item, answer),
         };
       });
-      await request('/api/feedback/structured', {
+      await apiRequest('/api/feedback/structured', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ feedbackToken, feedbacks }),
@@ -301,7 +318,7 @@ export function FeedbackPage() {
       formData.set('feature_area', openFeature || GENERAL_FEATURE);
       if (feedbackToken) formData.set('feedbackToken', feedbackToken);
       if (openScreenshot) formData.set('screenshot', openScreenshot);
-      await request('/api/feedback/open', { method: 'POST', body: formData });
+      await apiRequest('/api/feedback/open', { method: 'POST', body: formData });
       setOpenText('');
       setOpenFeature('');
       setOpenScreenshot(null);
@@ -330,7 +347,7 @@ export function FeedbackPage() {
       if (feedbackToken) formData.set('feedbackToken', feedbackToken);
       if (bugSteps.trim()) formData.set('reproduction_steps', bugSteps);
       if (bugScreenshot) formData.set('screenshot', bugScreenshot);
-      await request('/api/feedback/bug-report', { method: 'POST', body: formData });
+      await apiRequest('/api/feedback/bug-report', { method: 'POST', body: formData });
       setBugTitle('');
       setBugDescription('');
       setBugFeature('');
