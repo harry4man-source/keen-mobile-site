@@ -19,13 +19,42 @@ Set these repository secrets:
 - `S3_BUCKET`
 - `CLOUDFRONT_DISTRIBUTION_ID`
 
-## 3. Deploy
+If your workflow still uses direct AWS keys instead of OIDC, also set:
+
+- `AWS_ACCESS_KEY_ID`
+- `AWS_SECRET_ACCESS_KEY`
+
+## 3. GitHub variables
+
+Set these repository variables:
+
+- `VITE_API_BASE_URL`
+- `VITE_CLERK_PUBLISHABLE_KEY_PROD`
+
+`VITE_API_BASE_URL` should point at the Keen backend base URL that serves feedback endpoints.
+
+`VITE_CLERK_PUBLISHABLE_KEY_PROD` should come from the production Clerk instance for the website.
+
+For local development, set this in your local `.env` file:
+
+- `VITE_CLERK_PUBLISHABLE_KEY_DEV`
+
+The site will automatically use:
+
+- `VITE_CLERK_PUBLISHABLE_KEY_DEV` while running locally
+- `VITE_CLERK_PUBLISHABLE_KEY_PROD` during production builds
+
+If needed, `VITE_CLERK_PUBLISHABLE_KEY` still works as a single-key fallback for all environments.
+
+## 4. Deploy
 
 Push to `main` or run the workflow manually.
 
-## 4. Suggested URL mapping
+## 5. Suggested URL mapping
 
 - `https://keen-mobile-app.com/` marketing homepage
 - `https://keen-mobile-app.com/support` App Store support URL
+- `https://keen-mobile-app.com/feedback` feedback page
+- `https://keen-mobile-app.com/account` signed-in account management page
 - `https://keen-mobile-app.com/privacy` privacy policy
 - `https://keen-mobile-app.com/terms` terms of use

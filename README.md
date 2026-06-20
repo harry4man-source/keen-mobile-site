@@ -6,8 +6,10 @@ Static React + TypeScript website for the Keen mobile app.
 
 - `/` home / marketing
 - `/support` support page for App Store Connect
+- `/feedback` feedback capture page backed by the Keen API
 - `/privacy` privacy policy
 - `/terms` terms of use
+- `/account` signed-in user account management powered by Clerk
 
 ## Local development
 
@@ -15,6 +17,16 @@ Static React + TypeScript website for the Keen mobile app.
 npm install
 npm run dev
 ```
+
+Environment variables used by the site:
+
+- `VITE_API_BASE_URL` for feedback submissions
+- `VITE_CLERK_PUBLISHABLE_KEY_DEV` for local development auth
+- `VITE_CLERK_PUBLISHABLE_KEY_PROD` for production builds
+
+Optional fallback:
+
+- `VITE_CLERK_PUBLISHABLE_KEY` if you want one key used in every environment
 
 ## Production build
 
@@ -37,5 +49,10 @@ Expected GitHub Actions secrets:
 - `AWS_REGION`
 - `S3_BUCKET`
 - `CLOUDFRONT_DISTRIBUTION_ID`
+
+Expected GitHub Actions variables:
+
+- `VITE_API_BASE_URL`
+- `VITE_CLERK_PUBLISHABLE_KEY_PROD`
 
 The current workflow uses AWS access keys in GitHub Actions to upload the built site to S3 and invalidate the CloudFront distribution after each deploy.

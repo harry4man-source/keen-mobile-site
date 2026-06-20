@@ -647,3 +647,141 @@ code {
     justify-self: stretch;
   }
 }
+
+.site-header-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.site-account-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.site-auth-button {
+  cursor: pointer;
+}
+
+.site-role-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(52, 199, 89, 0.28);
+  background: rgba(52, 199, 89, 0.1);
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.site-user-avatar {
+  width: 40px;
+  height: 40px;
+}
+
+.account-summary-card,
+.account-profile-card,
+.account-empty-card {
+  width: min(100%, 1120px);
+}
+
+.account-summary-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(280px, 0.9fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.account-summary-grid h2 {
+  margin: 8px 0 10px;
+  font-size: clamp(30px, 4vw, 40px);
+  letter-spacing: -0.04em;
+}
+
+.account-summary-grid p,
+.account-role-panel p,
+.account-empty-card p {
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.account-role-panel {
+  display: grid;
+  gap: 8px;
+  padding: 18px;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.account-role-label {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.account-role-panel strong {
+  font-size: 24px;
+  letter-spacing: -0.03em;
+}
+
+.account-empty-card h2 {
+  margin: 8px 0 10px;
+  font-size: clamp(28px, 4vw, 38px);
+  letter-spacing: -0.04em;
+}
+
+.cl-rootBox,
+.cl-userProfile-root,
+.cl-cardBox,
+.cl-profileSection__danger,
+.cl-navbar,
+.cl-pageScrollBox {
+  width: 100%;
+}
+
+.cl-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+
+.cl-navbarButton,
+.cl-profileSectionPrimaryButton,
+.cl-formButtonPrimary {
+  color: #0c120e;
+}
+
+@media (max-width: 900px) {
+  .site-header-right {
+    width: 100%;
+    align-items: flex-start;
+  }
+
+  .site-account-controls {
+    justify-content: flex-start;
+  }
+
+  .account-summary-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-account-controls {
+    width: 100%;
+  }
+
+  .site-auth-button {
+    flex: 1 1 auto;
+  }
+}

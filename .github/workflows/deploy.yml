@@ -27,6 +27,7 @@ jobs:
         run: npm run build
         env:
           VITE_API_BASE_URL: ${{ vars.VITE_API_BASE_URL }}
+          VITE_CLERK_PUBLISHABLE_KEY_PROD: ${{ vars.VITE_CLERK_PUBLISHABLE_KEY_PROD }}
 
       - name: Sync to S3
         run: aws s3 sync dist/ s3://${{ secrets.S3_BUCKET }} --delete
