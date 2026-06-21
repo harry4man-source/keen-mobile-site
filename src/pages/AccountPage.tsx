@@ -83,18 +83,19 @@ export function AccountPage() {
         <div className="account-management-grid">
           <section className="content-card account-sidebar-card">
             <p className="section-kicker">Sections</p>
-            <h3>Profile and security</h3>
+            <h3>Manage your details</h3>
             <p>
-              Use the account tools here to manage your details, connected sign-in methods, and password settings.
+              Use these account sections to update your personal details and review the sign-in options connected
+              to your Keen website account.
             </p>
             <div className="account-sidebar-list">
               <div className="account-sidebar-item">
                 <strong>Profile</strong>
-                <span>Image, name, and core account details.</span>
+                <span>Name, profile image, email addresses, and the core details shown on your account.</span>
               </div>
               <div className="account-sidebar-item">
                 <strong>Security</strong>
-                <span>Email addresses, password, and linked sign-in methods.</span>
+                <span>Password, device sessions, and the sign-in methods connected to your account.</span>
               </div>
             </div>
           </section>

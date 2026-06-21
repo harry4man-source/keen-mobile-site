@@ -886,7 +886,7 @@ code {
 
 .account-sidebar-card {
   display: grid;
-  gap: 14px;
+  gap: 18px;
   align-content: start;
   min-height: 100%;
 }
@@ -895,25 +895,28 @@ code {
   margin: 0;
   font-size: 28px;
   letter-spacing: -0.04em;
+  max-width: 10ch;
 }
 
 .account-sidebar-list {
   display: grid;
   gap: 12px;
-  margin-top: 8px;
 }
 
 .account-sidebar-item {
   display: grid;
-  gap: 4px;
-  padding: 14px 16px;
-  border-radius: 18px;
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  background: rgba(255, 255, 255, 0.03);
+  gap: 6px;
+  padding: 16px 18px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.03)),
+    rgba(255, 255, 255, 0.02);
 }
 
 .account-sidebar-item strong {
   font-size: 15px;
+  letter-spacing: -0.01em;
 }
 
 .account-profile-card {
@@ -955,9 +958,36 @@ code {
   padding: 0;
 }
 
-.cl-navbarButton,
-.cl-profileSectionPrimaryButton,
-.cl-formButtonPrimary {
+.cl-userProfile-root .cl-navbar {
+  margin-bottom: 18px;
+}
+
+.cl-userProfile-root .cl-navbarButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.cl-userProfile-root .cl-navbarButton {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  box-shadow: none;
+}
+
+.cl-userProfile-root .cl-navbarButton:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.cl-userProfile-root .cl-navbarButton.cl-active,
+.cl-userProfile-root .cl-navbarButton[data-active='true'] {
+  background: var(--primary);
+  border-color: transparent;
   color: #0c120e;
 }
 
@@ -1061,8 +1091,7 @@ code {
 
 .site-clerk-primary-button,
 .cl-formButtonPrimary,
-.cl-profileSectionPrimaryButton,
-.cl-navbarButton {
+.cl-profileSectionPrimaryButton {
   min-height: 48px;
   border-radius: 999px;
   border: none;
@@ -1074,8 +1103,7 @@ code {
 
 .site-clerk-primary-button:hover,
 .cl-formButtonPrimary:hover,
-.cl-profileSectionPrimaryButton:hover,
-.cl-navbarButton:hover {
+.cl-profileSectionPrimaryButton:hover {
   background: #48d86a;
 }
 
