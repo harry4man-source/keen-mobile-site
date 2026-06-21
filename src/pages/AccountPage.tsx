@@ -41,11 +41,11 @@ function AccountSummary() {
           </div>
         </div>
         <div className="account-role-panel" aria-label="Account role">
-          <span className="account-role-label">Role</span>
+          {/* <span className="account-role-label">Role</span> */}
           <strong>{formatRoleLabel(role)}</strong>
           <p>
-            Admin access is driven from Clerk metadata. Set <code>publicMetadata.role</code> to values such as
-            <code> admin</code> or <code>standard</code>.
+            Your account gives you access to Keen website sign-in, profile settings, password management, and
+            connected login methods.
           </p>
         </div>
       </div>
