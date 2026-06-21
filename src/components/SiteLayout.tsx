@@ -1,4 +1,4 @@
-import type { PropsWithChildren } from 'react';
+import { useEffect, useState, type PropsWithChildren } from 'react';
 import {
   SignInButton,
   SignOutButton,
@@ -10,7 +10,7 @@ import {
 import { NavLink } from 'react-router-dom';
 import { hasClerkAuth } from '../lib/auth';
 
-function HeaderAccountControls() {
+function HeaderAccountControls({ onAction }: { onAction?: () => void }) {
   if (!hasClerkAuth) {
     return null;
   }
@@ -18,33 +18,35 @@ function HeaderAccountControls() {
   return (
     <div className="site-account-controls">
       <SignedOut>
-        <SignInButton mode="modal">
-          <button type="button" className="button button-secondary site-auth-button">
-            Sign in
-          </button>
-        </SignInButton>
-        <SignUpButton mode="modal">
-          <button type="button" className="button button-primary site-auth-button">
-            Create account
-          </button>
-        </SignUpButton>
+        <div className="site-auth-actions">
+          <SignInButton mode="modal">
+            <button type="button" className="button button-secondary site-auth-button" onClick={onAction}>
+              Sign in
+            </button>
+          </SignInButton>
+          <SignUpButton mode="modal">
+            <button type="button" className="button button-primary site-auth-button" onClick={onAction}>
+              Create account
+            </button>
+          </SignUpButton>
+        </div>
       </SignedOut>
       <SignedIn>
-        <SignedInHeaderMeta />
+        <SignedInHeaderMeta onAction={onAction} />
       </SignedIn>
     </div>
   );
 }
 
-function SignedInHeaderMeta() {
+function SignedInHeaderMeta({ onAction }: { onAction?: () => void }) {
   return (
     <div className="site-signed-in-controls">
-      <NavLink to="/account" className="site-account-summary site-account-link">
+      <NavLink to="/account" className="site-account-summary site-account-link" onClick={onAction}>
         <UserButton afterSignOutUrl="/" appearance={{ elements: { avatarBox: 'site-user-avatar' } }} />
         <span className="site-account-link-label">Account</span>
       </NavLink>
       <SignOutButton>
-        <button type="button" className="button button-secondary site-auth-button">
+        <button type="button" className="button button-secondary site-auth-button" onClick={onAction}>
           Sign out
         </button>
       </SignOutButton>
@@ -53,10 +55,32 @@ function SignedInHeaderMeta() {
 }
 
 export function SiteLayout({ children }: PropsWithChildren) {
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(min-width: 641px)');
+    const handleChange = (event: MediaQueryListEvent | MediaQueryList) => {
+      if (event.matches) {
+        setIsMobileMenuOpen(false);
+      }
+    };
+
+    handleChange(mediaQuery);
+    mediaQuery.addEventListener('change', handleChange);
+
+    return () => {
+      mediaQuery.removeEventListener('change', handleChange);
+    };
+  }, []);
+
+  const closeMobileMenu = () => {
+    setIsMobileMenuOpen(false);
+  };
+
   return (
     <div className="site-shell">
       <header className="site-header">
-        <div className="site-header-top-row">
+        <div className="site-header-bar">
           <div className="brand-lockup">
             <div className="brand-mark-wrap" aria-hidden="true">
               <img src="/K_no_background.png" alt="" className="brand-mark" />
@@ -66,16 +90,46 @@ export function SiteLayout({ children }: PropsWithChildren) {
               <h1>Keen</h1>
             </div>
           </div>
-          <HeaderAccountControls />
+          <button
+            type="button"
+            className="site-menu-toggle"
+            aria-expanded={isMobileMenuOpen}
+            aria-controls="site-header-menu"
+            onClick={() => setIsMobileMenuOpen((open) => !open)}
+          >
+            <span className="site-menu-toggle-label">Menu</span>
+            <span className="site-menu-toggle-lines" aria-hidden="true">
+              <span />
+              <span />
+            </span>
+          </button>
         </div>
-        <nav className="site-nav" aria-label="Primary">
-          <NavLink to="/">Home</NavLink>
-          <NavLink to="/support">Support</NavLink>
-          <NavLink to="/feedback">Feedback</NavLink>
-          <NavLink to="/data-deletion">Data deletion</NavLink>
-          <NavLink to="/privacy">Privacy</NavLink>
-          <NavLink to="/terms">Terms</NavLink>
-        </nav>
+        <div
+          id="site-header-menu"
+          className={`site-header-content${isMobileMenuOpen ? ' is-open' : ''}`}
+        >
+          <nav className="site-nav" aria-label="Primary">
+            <NavLink to="/" onClick={closeMobileMenu}>
+              Home
+            </NavLink>
+            <NavLink to="/support" onClick={closeMobileMenu}>
+              Support
+            </NavLink>
+            <NavLink to="/feedback" onClick={closeMobileMenu}>
+              Feedback
+            </NavLink>
+            <NavLink to="/data-deletion" onClick={closeMobileMenu}>
+              Data deletion
+            </NavLink>
+            <NavLink to="/privacy" onClick={closeMobileMenu}>
+              Privacy
+            </NavLink>
+            <NavLink to="/terms" onClick={closeMobileMenu}>
+              Terms
+            </NavLink>
+          </nav>
+          <HeaderAccountControls onAction={closeMobileMenu} />
+        </div>
       </header>
       <main className="site-main">{children}</main>
       <footer className="site-footer">

@@ -84,6 +84,14 @@ img {
   border-radius: 26px;
 }
 
+.site-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex: 0 0 auto;
+}
+
 .brand-lockup {
   display: flex;
   align-items: center;
@@ -148,9 +156,38 @@ img {
 
 .site-header-content {
   display: grid;
+  align-content: start;
   justify-items: end;
-  gap: 16px;
+  gap: 14px;
   flex: 1 1 auto;
+}
+
+.site-menu-toggle {
+  display: none;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.site-menu-toggle-lines {
+  display: grid;
+  gap: 4px;
+}
+
+.site-menu-toggle-lines span {
+  display: block;
+  width: 14px;
+  height: 2px;
+  border-radius: 999px;
+  background: currentColor;
 }
 
 .site-nav {
@@ -663,10 +700,20 @@ code {
   justify-content: flex-end;
   gap: 12px;
   flex-wrap: wrap;
+  max-width: 100%;
+}
+
+.site-auth-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
 .site-auth-button {
   cursor: pointer;
+  min-height: 42px;
+  padding: 0 16px;
 }
 
 .site-signed-in-controls {
@@ -675,16 +722,35 @@ code {
   justify-content: flex-end;
   gap: 12px;
   flex-wrap: wrap;
+  max-width: 100%;
 }
 
 .site-account-summary {
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  padding: 8px 12px;
+  min-height: 42px;
+  padding: 6px 10px 6px 8px;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.08);
   background: rgba(255, 255, 255, 0.03);
+}
+
+.site-account-link {
+  transition:
+    border-color 140ms ease,
+    background-color 140ms ease,
+    transform 140ms ease;
+}
+
+.site-account-link:hover {
+  border-color: rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  transform: translateY(-1px);
+}
+
+.site-account-link-label {
+  font-weight: 700;
 }
 
 .site-account-copy {
@@ -1035,6 +1101,11 @@ code {
 @media (max-width: 900px) {
   .site-header {
     align-items: stretch;
+    gap: 20px;
+  }
+
+  .site-header-bar {
+    flex: 1 1 auto;
   }
 
   .site-header-content {
@@ -1044,6 +1115,10 @@ code {
 
   .site-nav,
   .site-account-controls {
+    justify-content: flex-start;
+  }
+
+  .site-signed-in-controls {
     justify-content: flex-start;
   }
 
@@ -1058,20 +1133,69 @@ code {
 
 @media (max-width: 640px) {
   .site-header {
+    display: grid;
+    gap: 14px;
     padding: 18px;
+  }
+
+  .site-header-bar {
+    width: 100%;
+  }
+
+  .site-header-content {
+    display: none;
+    gap: 14px;
+  }
+
+  .site-header-content.is-open {
+    display: grid;
   }
 
   .brand-lockup h1 {
     font-size: 26px;
   }
 
-  .site-signed-in-controls,
-  .site-account-controls {
+  .site-menu-toggle {
+    display: inline-flex;
+    flex: 0 0 auto;
+  }
+
+  .site-nav,
+  .site-account-controls,
+  .site-auth-actions,
+  .site-signed-in-controls {
     width: 100%;
   }
 
+  .site-nav {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .site-nav a {
+    display: inline-flex;
+    justify-content: center;
+    width: 100%;
+    padding: 11px 10px;
+    text-align: center;
+  }
+
+  .site-auth-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.18fr);
+    gap: 10px;
+  }
+
+  .site-signed-in-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(120px, 0.8fr);
+    gap: 10px;
+    align-items: stretch;
+  }
+
   .site-auth-button {
-    flex: 1 1 auto;
+    width: 100%;
   }
 
   .site-account-summary {
