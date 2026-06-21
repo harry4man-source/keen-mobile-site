@@ -524,6 +524,221 @@ img {
   gap: 24px;
 }
 
+.admin-dashboard-hero {
+  align-items: stretch;
+}
+
+.admin-dashboard-hero .hero-copy h2 {
+  max-width: 12ch;
+}
+
+.admin-dashboard-toolbar {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 18px;
+  align-items: center;
+}
+
+.admin-dashboard-toolbar h3,
+.admin-table-header h3 {
+  margin: 6px 0 0;
+}
+
+.admin-range-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.admin-range-button {
+  min-height: 42px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--muted);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.admin-range-button.is-active {
+  color: var(--text);
+  border-color: var(--line);
+  background: rgba(10, 132, 255, 0.12);
+}
+
+.admin-summary-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.admin-metric-card {
+  display: grid;
+  gap: 8px;
+}
+
+.admin-metric-card span,
+.admin-chart-card .section-kicker {
+  color: var(--muted);
+}
+
+.admin-metric-card strong {
+  font-size: clamp(28px, 4vw, 38px);
+  letter-spacing: -0.04em;
+}
+
+.admin-chart-card {
+  display: grid;
+  gap: 16px;
+}
+
+.admin-daily-bars {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(36px, 1fr));
+  gap: 10px;
+  align-items: end;
+  min-height: 220px;
+}
+
+.admin-daily-bar-group {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  align-items: end;
+  height: 100%;
+}
+
+.admin-daily-bar {
+  width: 100%;
+  border-radius: 14px 14px 8px 8px;
+  background:
+    linear-gradient(180deg, rgba(52, 199, 89, 0.9), rgba(10, 132, 255, 0.55));
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.admin-daily-bar-group strong,
+.admin-bar-row strong {
+  font-size: 14px;
+}
+
+.admin-daily-bar-group span {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.admin-bar-list {
+  display: grid;
+  gap: 12px;
+}
+
+.admin-bar-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(120px, 2fr) auto;
+  gap: 12px;
+  align-items: center;
+}
+
+.admin-bar-label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.admin-bar-track {
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+
+.admin-bar-fill {
+  height: 100%;
+  border-radius: inherit;
+  background:
+    linear-gradient(90deg, rgba(52, 199, 89, 0.95), rgba(10, 132, 255, 0.75));
+}
+
+.admin-inline-notes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.admin-inline-notes span {
+  color: var(--muted);
+}
+
+.admin-inline-notes strong {
+  padding: 8px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 13px;
+}
+
+.admin-table-card {
+  display: grid;
+  gap: 18px;
+}
+
+.admin-table-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: end;
+  flex-wrap: wrap;
+}
+
+.admin-table-wrap {
+  overflow-x: auto;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 860px;
+}
+
+.admin-table th,
+.admin-table td {
+  padding: 14px 12px;
+  text-align: left;
+  vertical-align: top;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.admin-table th {
+  color: var(--muted);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  border-top: none;
+}
+
+.admin-table td strong,
+.admin-table td span {
+  display: block;
+}
+
+.admin-table td span {
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.admin-signal-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: rgba(52, 199, 89, 0.12);
+  border: 1px solid rgba(52, 199, 89, 0.24);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 700;
+}
+
 .feedback-options {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -676,6 +891,10 @@ code {
 }
 
 @media (max-width: 960px) {
+  .admin-summary-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
   .grid-home-features,
   .feedback-options {
     grid-template-columns: 1fr 1fr;
@@ -683,6 +902,24 @@ code {
 }
 
 @media (max-width: 720px) {
+  .admin-dashboard-toolbar {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  .admin-summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-bar-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .admin-table {
+    min-width: 720px;
+  }
+
   .feedback-options,
   .grid-home-features {
     grid-template-columns: 1fr;

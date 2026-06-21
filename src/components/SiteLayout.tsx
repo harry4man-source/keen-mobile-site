@@ -6,9 +6,10 @@ import {
   SignedIn,
   SignedOut,
   UserButton,
+  useUser,
 } from '@clerk/clerk-react';
 import { NavLink } from 'react-router-dom';
-import { hasClerkAuth } from '../lib/auth';
+import { getUserRole, hasClerkAuth } from '../lib/auth';
 
 function HeaderAccountControls({ onAction }: { onAction?: () => void }) {
   if (!hasClerkAuth) {
@@ -51,6 +52,25 @@ function SignedInHeaderMeta({ onAction }: { onAction?: () => void }) {
         </button>
       </SignOutButton>
     </div>
+  );
+}
+
+function AdminNavItem({ onAction }: { onAction?: () => void }) {
+  const { isLoaded, user } = useUser();
+
+  if (!isLoaded || !user) {
+    return null;
+  }
+
+  const role = getUserRole(user.publicMetadata as Record<string, unknown> | undefined);
+  if (role.toLowerCase() !== 'admin') {
+    return null;
+  }
+
+  return (
+    <NavLink to="/admin/feedback" onClick={onAction}>
+      Admin
+    </NavLink>
   );
 }
 
@@ -127,6 +147,9 @@ export function SiteLayout({ children }: PropsWithChildren) {
             <NavLink to="/terms" onClick={closeMobileMenu}>
               Terms
             </NavLink>
+            <SignedIn>
+              <AdminNavItem onAction={closeMobileMenu} />
+            </SignedIn>
           </nav>
           <HeaderAccountControls onAction={closeMobileMenu} />
         </div>

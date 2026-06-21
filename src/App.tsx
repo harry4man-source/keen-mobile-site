@@ -1,5 +1,6 @@
 import { Route, Routes } from 'react-router-dom';
 import { SiteLayout } from './components/SiteLayout';
+import { AdminFeedbackPage } from './pages/AdminFeedbackPage';
 import { DataDeletionPage } from './pages/DataDeletionPage';
 import { FeedbackPage } from './pages/FeedbackPage';
 import { HomePage } from './pages/HomePage';
@@ -13,6 +14,7 @@ export function App() {
     <SiteLayout>
       <Routes>
         <Route path="/" element={<HomePage />} />
+        <Route path="/admin/feedback" element={<AdminFeedbackPage />} />
         <Route path="/account/*" element={<AccountPage />} />
         <Route path="/data-deletion" element={<DataDeletionPage />} />
         <Route path="/support" element={<SupportPage />} />
