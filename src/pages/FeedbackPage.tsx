@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
+import { useAuth } from '@clerk/clerk-react';
+import { hasClerkAuth } from '../lib/auth';
 
 const DEFAULT_API_BASE_URL =
   (import.meta.env.VITE_API_BASE_URL as string | undefined)?.trim() ||
@@ -162,7 +164,7 @@ function questionSource(item: StructuredQuestion): string {
   return 'usability';
 }
 
-export function FeedbackPage() {
+function FeedbackPageContent({ getAuthToken }: { getAuthToken: () => Promise<string | null> }) {
   const queryParams =
     typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
   const feedbackToken = queryParams?.get('token')?.trim() ?? '';
@@ -193,8 +195,23 @@ export function FeedbackPage() {
     [apiBaseOverride],
   );
 
+  async function buildAuthHeaders(headers?: HeadersInit): Promise<HeadersInit | undefined> {
+    const token = await getAuthToken();
+    if (!token) {
+      return headers;
+    }
+
+    return {
+      ...(headers ?? {}),
+      Authorization: `Bearer ${token}`,
+    };
+  }
+
   async function apiRequest(path: string, options: RequestInit): Promise<unknown> {
-    const response = await fetch(`${apiBaseUrl}${path}`, options);
+    const response = await fetch(`${apiBaseUrl}${path}`, {
+      ...options,
+      headers: await buildAuthHeaders(options.headers),
+    });
     const contentType = response.headers.get('content-type') || '';
     const body = contentType.includes('application/json') ? await response.json() : null;
     if (!response.ok) {
@@ -358,7 +375,7 @@ export function FeedbackPage() {
         <div className="hero-copy">
           <p className="eyebrow">Help shape Keen</p>
           <h2>Send feedback from one dedicated page.</h2>
-          <p className="lead">Choose structured questions, open feedback, or a bug report. This page posts directly into the Keen backend so submissions can be tied back to a signed-in user when they arrive from the app.</p>
+          <p className="lead">Choose structured questions, open feedback, or a bug report. Submissions are linked to the signed-in website user when available, otherwise any app feedback token is used as the fallback link.</p>
           {linkedUser ? (
             <p className="lead" style={{ marginTop: 12 }}>
               Sending feedback as{' '}
@@ -527,4 +544,17 @@ export function FeedbackPage() {
       </section>
     </div>
   );
+}
+
+function FeedbackPageWithAuth() {
+  const { getToken } = useAuth();
+  return <FeedbackPageContent getAuthToken={getToken} />;
+}
+
+export function FeedbackPage() {
+  if (!hasClerkAuth) {
+    return <FeedbackPageContent getAuthToken={async () => null} />;
+  }
+
+  return <FeedbackPageWithAuth />;
 }
