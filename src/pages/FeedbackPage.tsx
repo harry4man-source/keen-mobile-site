@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useAuth } from '@clerk/clerk-react';
+import { useAuth } from '../lib/clerk';
 import { hasClerkAuth } from '../lib/auth';
 
 const DEFAULT_API_BASE_URL =

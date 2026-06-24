@@ -1,4 +1,4 @@
-import { RedirectToSignIn, SignedIn, SignedOut, useAuth, useUser } from '@clerk/clerk-react';
+import { RedirectToSignIn, SignedIn, SignedOut, useAuth, useUser } from '../lib/clerk';
 import { useEffect, useMemo, useState } from 'react';
 import { formatRoleLabel, getUserRole, hasClerkAuth } from '../lib/auth';
 

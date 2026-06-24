@@ -7,7 +7,7 @@ import {
   SignedOut,
   UserButton,
   useUser,
-} from '@clerk/clerk-react';
+} from '../lib/clerk';
 import { NavLink } from 'react-router-dom';
 import { getUserRole, hasClerkAuth } from '../lib/auth';
 
