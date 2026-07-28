@@ -34,6 +34,12 @@ Optional fallback:
 npm run build
 ```
 
+## Collaborator production handoff
+
+Before connecting or deploying the live app, backend, authentication, billing,
+points, referrals, and partner flows, follow
+[`INTEGRATION_HANDOFF.md`](INTEGRATION_HANDOFF.md).
+
 ## Deployment target
 
 This site is intended to deploy to Amazon S3 behind CloudFront, with GitHub Actions handling build, sync, and cache invalidation on pushes to `main`.
