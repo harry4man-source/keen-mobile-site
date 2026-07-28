@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { RedirectToSignIn, SignedIn, SignedOut, UserProfile, useUser } from '../lib/clerk';
 import { formatRoleLabel, getUserRole, hasClerkAuth } from '../lib/auth';
 
@@ -97,6 +98,14 @@ export function AccountPage() {
                 <strong>Security</strong>
                 <span>Password, device sessions, and the sign-in methods connected to your account.</span>
               </div>
+              <Link className="account-sidebar-item" to="/premium">
+                <strong>KEEN Premium</strong>
+                <span>Compare memberships and manage Premium billing when available.</span>
+              </Link>
+              <Link className="account-sidebar-item" to="/points">
+                <strong>KEEN Points</strong>
+                <span>See how booking and referral rewards work.</span>
+              </Link>
             </div>
           </section>
           <section className="content-card account-profile-card">

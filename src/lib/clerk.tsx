@@ -1,4 +1,5 @@
 import React from 'react';
+import * as clerk from '@clerk/clerk-react';
 import { hasClerkAuth } from './auth';
 
 let ClerkProvider: any;
@@ -14,8 +15,6 @@ let useUser: any;
 let useAuth: any;
 
 if (hasClerkAuth) {
-  // eslint-disable-next-line @typescript-eslint/no-var-requires
-  const clerk = require('@clerk/clerk-react');
   ClerkProvider = clerk.ClerkProvider;
   SignedIn = clerk.SignedIn;
   SignedOut = clerk.SignedOut;
@@ -29,7 +28,7 @@ if (hasClerkAuth) {
   useAuth = clerk.useAuth;
 } else {
   ClerkProvider = ({ children }: { children?: React.ReactNode }) => <>{children}</>;
-  SignedIn = ({ children }: { children?: React.ReactNode }) => null;
+  SignedIn = (_props: { children?: React.ReactNode }) => null;
   SignedOut = ({ children }: { children?: React.ReactNode }) => <>{children}</>;
   SignInButton = ({ children }: { children?: React.ReactNode }) => <>{children}</>;
   SignUpButton = ({ children }: { children?: React.ReactNode }) => <>{children}</>;

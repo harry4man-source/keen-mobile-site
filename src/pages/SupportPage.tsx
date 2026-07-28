@@ -1,59 +1,114 @@
+import { Link } from 'react-router-dom';
+
 export function SupportPage() {
   return (
     <div className="page-stack">
       <section className="content-card hero-subcard">
         <p className="eyebrow">Support</p>
-        <h2>How to get help with Keen</h2>
-        <p>
-          Use this page for support and troubleshooting relating to the Keen mobile app, including friendships, groups,
-          notifications, availability, and event flows.
-        </p>
+        <h2>How to get help with KEEN</h2>
+        <p>Find answers to common questions, report issues, or contact our support team. We aim to get back within 48 hours.</p>
       </section>
 
-      <section className="grid grid-two">
-        <article className="info-card feature-card">
-          <p className="section-kicker accent-active">Contact</p>
-          <h3>Reach support directly</h3>
-          <p>Email: info@ijrhservices.co.uk</p>
-          <p>Suggested response target: within 2 business days.</p>
-        </article>
-        <article className="info-card feature-card">
-          <p className="section-kicker accent-eat">Bug reports</p>
-          <h3>Include useful detail</h3>
+      <section className="support-categories">
+        <article className="support-category-card">
+          <h3>Account & Sign-up</h3>
+          <p>Getting started with KEEN, sign-in issues, or account settings.</p>
           <ul>
-            <li>Describe what you were trying to do.</li>
-            <li>Include your device model and OS version.</li>
-            <li>Attach screenshots if they help explain the issue.</li>
-            <li>Mention whether the issue involved events, messages, groups, or availability.</li>
+            <li>Creating your account</li>
+            <li>Signing in and password reset</li>
+            <li>Profile setup</li>
+            <li>Account settings</li>
           </ul>
+          <Link className="button button-primary" to="/feedback">
+            Ask a question
+          </Link>
+        </article>
+
+        <article className="support-category-card">
+          <h3>Availability & Planning</h3>
+          <p>Questions about making plans, availability, events, and groups.</p>
+          <ul>
+            <li>Setting your availability</li>
+            <li>Creating or joining plans</li>
+            <li>Managing groups</li>
+            <li>Event features</li>
+          </ul>
+          <Link className="button button-primary" to="/feedback">
+            Ask a question
+          </Link>
+        </article>
+
+        <article className="support-category-card">
+          <h3>Notifications & Messaging</h3>
+          <p>Issues with notifications, messages, or communication features.</p>
+          <ul>
+            <li>Notification settings</li>
+            <li>Messages not arriving</li>
+            <li>Friend requests</li>
+            <li>Notification permissions</li>
+          </ul>
+          <Link className="button button-primary" to="/feedback">
+            Ask a question
+          </Link>
+        </article>
+
+        <article className="support-category-card">
+          <h3>Bug Reporting</h3>
+          <p>Found something that isn't working? Help us improve.</p>
+          <ul>
+            <li>App crashes or errors</li>
+            <li>Unexpected behaviour</li>
+            <li>Performance issues</li>
+            <li>Location or privacy concerns</li>
+          </ul>
+          <Link className="button button-primary" to="/feedback">
+            Report a bug
+          </Link>
         </article>
       </section>
 
       <section className="content-card">
-        <p className="section-kicker accent-creative">Account deletion</p>
+        <p className="section-kicker">FAQs</p>
+        <h3>Common questions</h3>
+        <div className="faq-list">
+          <article>
+            <h4>How do I show friends when I'm free?</h4>
+            <p>Open KEEN, set your availability, and choose who can see it. Your friends can then spot times that overlap and start a plan.</p>
+          </article>
+          <article>
+            <h4>Can I control who sees my location?</h4>
+            <p>Yes. KEEN is designed around permission-based sharing, so you can manage location and visibility settings from the app.</p>
+          </article>
+          <article>
+            <h4>What should I do if notifications are not arriving?</h4>
+            <p>Check that notifications are enabled for KEEN in your phone settings, then confirm your in-app notification preferences.</p>
+          </article>
+          <article>
+            <h4>How do I report a bug or send feedback?</h4>
+            <p>Use the feedback page to describe what happened. Screenshots are helpful if something looked wrong or failed to load.</p>
+          </article>
+        </div>
+      </section>
+
+      <section className="content-card">
+        <p className="section-kicker">Can't find your answer?</p>
+        <h3>Contact support directly</h3>
         <p>
-          Keen includes in-app controls for account deactivation and permanent account deletion. If you need deletion
-          guidance or you cannot access the app, use the instructions at <a href="/data-deletion">/data-deletion</a>{' '}
-          or email support directly.
+          Email us at{' '}
+          <a href="mailto:support@keen-mobile-app.com">support@keen-mobile-app.com</a> with details about your issue or question. We aim to respond within 48
+          hours.
+        </p>
+        <p style={{ marginTop: '16px' }}>
+          <strong>For bug reports:</strong> Include your device model, OS version, and a description of what you were trying to do.
         </p>
       </section>
 
       <section className="content-card">
-        <p className="section-kicker accent-explore">Common topics</p>
-        <div className="faq-list">
-          <div>
-            <h4>Notifications not arriving</h4>
-            <p>Check in-app notification settings and confirm iOS notification permissions are enabled.</p>
-          </div>
-          <div>
-            <h4>Friend requests or group invites missing</h4>
-            <p>Open the Friends, Groups, or Messages notification areas and refresh the app before reporting the issue.</p>
-          </div>
-          <div>
-            <h4>Availability or event issues</h4>
-            <p>Include the date, time, and whether the item was one-off or recurring when contacting support.</p>
-          </div>
-        </div>
+        <p className="section-kicker">Account deletion</p>
+        <p>
+          You can delete your account and data from within the app settings. For more information or if you need help, see the{' '}
+          <Link to="/data-deletion">account deletion page</Link>.
+        </p>
       </section>
     </div>
   );

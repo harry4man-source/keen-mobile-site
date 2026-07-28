@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useAuth } from '../lib/clerk';
-import { hasClerkAuth } from '../lib/auth';
+import { SignInButton, SignedIn, SignedOut, useAuth, useUser } from '../lib/clerk';
+import { formatRoleLabel, getUserRole, hasClerkAuth } from '../lib/auth';
+import { AdminFeedbackDashboard, AdminFeedbackDashboardPreview } from './AdminFeedbackPage';
 
 const DEFAULT_API_BASE_URL =
   (import.meta.env.VITE_API_BASE_URL as string | undefined)?.trim() ||
@@ -169,7 +170,7 @@ function FeedbackPageContent({ getAuthToken }: { getAuthToken: () => Promise<str
     typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
   const feedbackToken = queryParams?.get('token')?.trim() ?? '';
   const apiBaseOverride = queryParams?.get('api')?.trim() ?? '';
-  const [mode, setMode] = useState<FeedbackMode>('structured');
+  const [mode, setMode] = useState<FeedbackMode | ''>('');
   const [feature, setFeature] = useState('');
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [comment, setComment] = useState('');
@@ -402,23 +403,57 @@ function FeedbackPageContent({ getAuthToken }: { getAuthToken: () => Promise<str
       </section>
 
       <section className="content-card feedback-page-card">
-        <nav className="feedback-options" aria-label="Feedback type">
-          <button className={`option-card ${mode === 'structured' ? 'active' : ''}`} type="button" onClick={() => switchMode('structured')}>
-            <span className="option-number">01</span>
-            <strong>Specific questions</strong>
-            <small>Share thoughts on a page or feature</small>
-          </button>
-          <button className={`option-card ${mode === 'open' ? 'active' : ''}`} type="button" onClick={() => switchMode('open')}>
-            <span className="option-number">02</span>
-            <strong>Open feedback</strong>
-            <small>Tell us anything that is on your mind</small>
-          </button>
-          <button className={`option-card ${mode === 'bug' ? 'active' : ''}`} type="button" onClick={() => switchMode('bug')}>
-            <span className="option-number">03</span>
-            <strong>Report bug</strong>
-            <small>Let us know when something went wrong</small>
-          </button>
-        </nav>
+        {!mode && (
+          <>
+            <div className="form-heading" style={{ marginBottom: '32px', textAlign: 'center' }}>
+              <p className="eyebrow">Feedback</p>
+              <h2>Help improve KEEN</h2>
+              <p className="lead" style={{ maxWidth: '500px', margin: '12px auto 0' }}>
+                Your feedback helps us improve KEEN before wider release.
+              </p>
+            </div>
+            <div className="quick-actions-grid">
+              <button className="quick-action-card" type="button" onClick={() => switchMode('open')} style={{ cursor: 'pointer', textAlign: 'left' }}>
+                <div className="quick-action-icon">💬</div>
+                <h3>General feedback</h3>
+                <p>Tell us what is working, what is not, or what would make KEEN better.</p>
+              </button>
+              <button className="quick-action-card" type="button" onClick={() => switchMode('structured')} style={{ cursor: 'pointer', textAlign: 'left' }}>
+                <div className="quick-action-icon">🎯</div>
+                <h3>Feature feedback</h3>
+                <p>Share thoughts on a specific page or feature in KEEN.</p>
+              </button>
+              <button className="quick-action-card" type="button" onClick={() => switchMode('bug')} style={{ cursor: 'pointer', textAlign: 'left' }}>
+                <div className="quick-action-icon">🐛</div>
+                <h3>Report a bug</h3>
+                <p>Let us know when something is not working as expected.</p>
+              </button>
+            </div>
+          </>
+        )}
+
+        {mode && (
+          <>
+            <button
+              type="button"
+              onClick={() => {
+                setMode('');
+                clearMessages();
+              }}
+              style={{
+                background: 'none',
+                border: 'none',
+                color: 'var(--primary)',
+                cursor: 'pointer',
+                marginBottom: '16px',
+                fontSize: '14px',
+                fontWeight: '700',
+              }}
+            >
+              ← Back
+            </button>
+          </>
+        )}
 
         {mode === 'structured' ? (
           <form className="feedback-form" onSubmit={submitStructured}>
@@ -548,13 +583,114 @@ function FeedbackPageContent({ getAuthToken }: { getAuthToken: () => Promise<str
 
 function FeedbackPageWithAuth() {
   const { getToken } = useAuth();
-  return <FeedbackPageContent getAuthToken={getToken} />;
+  return (
+    <div className="feedback-with-admin">
+      <FeedbackAdminPanel />
+      <FeedbackPageContent getAuthToken={getToken} />
+    </div>
+  );
+}
+
+function FeedbackAdminPanel() {
+  return (
+    <>
+      <section className="content-card feedback-admin-login-card">
+        <div>
+          <p className="section-kicker">Admin</p>
+          <h3>Feedback history and analysis</h3>
+          <p>
+            Admins can sign in here to review all feedback submissions, trend analysis, issue breakdowns, and change
+            the reporting time period.
+          </p>
+        </div>
+        <SignedOut>
+          <SignInButton mode="modal" forceRedirectUrl="/feedback">
+            <button type="button" className="button button-secondary">
+              Admin login
+            </button>
+          </SignInButton>
+        </SignedOut>
+        <SignedIn>
+          <FeedbackAdminStatus />
+        </SignedIn>
+      </section>
+      <SignedIn>
+        <FeedbackAdminDashboardGate />
+      </SignedIn>
+      <SignedOut>
+        <div className="feedback-admin-dashboard-wrap">
+          <AdminFeedbackDashboardPreview />
+        </div>
+      </SignedOut>
+    </>
+  );
+}
+
+function FeedbackAdminStatus() {
+  const { isLoaded, user } = useUser();
+
+  if (!isLoaded) {
+    return <p className="field-help">Checking admin access...</p>;
+  }
+
+  const role = getUserRole(user?.publicMetadata as Record<string, unknown> | undefined);
+  if (!user || role.toLowerCase() !== 'admin') {
+    return (
+      <p className="field-help">
+        Signed in as <strong>{formatRoleLabel(role)}</strong>. Admin access is required to view feedback history.
+      </p>
+    );
+  }
+
+  return <p className="field-help">Signed in as admin. Dashboard controls are available below.</p>;
+}
+
+function FeedbackAdminDashboardGate() {
+  const { isLoaded, user } = useUser();
+
+  if (!isLoaded || !user) {
+    return null;
+  }
+
+  const role = getUserRole(user.publicMetadata as Record<string, unknown> | undefined);
+  if (role.toLowerCase() !== 'admin') {
+    return null;
+  }
+
+  return (
+    <div className="feedback-admin-dashboard-wrap">
+      <AdminFeedbackDashboard />
+    </div>
+  );
 }
 
 export function FeedbackPage() {
   if (!hasClerkAuth) {
-    return <FeedbackPageContent getAuthToken={async () => null} />;
+    return (
+      <div className="feedback-with-admin">
+        <FeedbackAdminUnavailable />
+        <div className="feedback-admin-dashboard-wrap">
+          <AdminFeedbackDashboardPreview />
+        </div>
+        <FeedbackPageContent getAuthToken={async () => null} />
+      </div>
+    );
   }
 
   return <FeedbackPageWithAuth />;
+}
+
+function FeedbackAdminUnavailable() {
+  return (
+    <section className="content-card feedback-admin-login-card">
+      <div>
+        <p className="section-kicker">Admin</p>
+        <h3>Feedback history and analysis</h3>
+        <p>
+          Admin login will appear here once Clerk authentication is configured for the site.
+        </p>
+      </div>
+      <p className="field-help">Missing <code>VITE_CLERK_PUBLISHABLE_KEY</code>.</p>
+    </section>
+  );
 }

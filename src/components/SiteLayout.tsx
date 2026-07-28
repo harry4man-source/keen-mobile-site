@@ -2,7 +2,6 @@ import { useEffect, useState, type PropsWithChildren } from 'react';
 import {
   SignInButton,
   SignOutButton,
-  SignUpButton,
   SignedIn,
   SignedOut,
   UserButton,
@@ -13,23 +12,24 @@ import { getUserRole, hasClerkAuth } from '../lib/auth';
 
 function HeaderAccountControls({ onAction }: { onAction?: () => void }) {
   if (!hasClerkAuth) {
-    return null;
+    return (
+      <div className="site-account-controls">
+        <NavLink to="/account" className="button button-secondary site-auth-button" onClick={onAction}>
+          Sign in
+        </NavLink>
+      </div>
+    );
   }
 
   return (
     <div className="site-account-controls">
       <SignedOut>
         <div className="site-auth-actions">
-          <SignInButton mode="modal">
+          <SignInButton mode="modal" forceRedirectUrl="/account">
             <button type="button" className="button button-secondary site-auth-button" onClick={onAction}>
               Sign in
             </button>
           </SignInButton>
-          <SignUpButton mode="modal">
-            <button type="button" className="button button-primary site-auth-button" onClick={onAction}>
-              Create account
-            </button>
-          </SignUpButton>
         </div>
       </SignedOut>
       <SignedIn>
@@ -101,15 +101,9 @@ export function SiteLayout({ children }: PropsWithChildren) {
     <div className="site-shell">
       <header className="site-header">
         <div className="site-header-bar">
-          <div className="brand-lockup">
-            <div className="brand-mark-wrap" aria-hidden="true">
-              <img src="/K_no_background.png" alt="" className="brand-mark" />
-            </div>
-            <div>
-              <p className="eyebrow">Keen Mobile App</p>
-              <h1>Keen</h1>
-            </div>
-          </div>
+          <NavLink to="/" className="brand-lockup" onClick={closeMobileMenu} aria-label="Keen home">
+            <img src="/keen-wordmark-white.svg?v=3" alt="Keen" className="brand-wordmark" />
+          </NavLink>
           <button
             type="button"
             className="site-menu-toggle"
@@ -129,42 +123,52 @@ export function SiteLayout({ children }: PropsWithChildren) {
           className={`site-header-content${isMobileMenuOpen ? ' is-open' : ''}`}
         >
           <nav className="site-nav" aria-label="Primary">
-            <NavLink to="/" onClick={closeMobileMenu}>
-              Home
-            </NavLink>
-            <NavLink to="/support" onClick={closeMobileMenu}>
-              Support
-            </NavLink>
-            <NavLink to="/feedback" onClick={closeMobileMenu}>
-              Feedback
-            </NavLink>
-            <NavLink to="/data-deletion" onClick={closeMobileMenu}>
-              Data deletion
-            </NavLink>
+            <a href="/#how-it-works" onClick={closeMobileMenu}>
+              How it Works
+            </a>
             <NavLink to="/privacy" onClick={closeMobileMenu}>
-              Privacy
+              Safety
             </NavLink>
-            <NavLink to="/terms" onClick={closeMobileMenu}>
-              Terms
+            <NavLink to="/partner" onClick={closeMobileMenu}>
+              Partners
+            </NavLink>
+            <NavLink to="/premium" onClick={closeMobileMenu}>
+              KEEN Premium
+            </NavLink>
+            <NavLink to="/points" onClick={closeMobileMenu}>
+              KEEN Points
             </NavLink>
             <SignedIn>
               <AdminNavItem onAction={closeMobileMenu} />
             </SignedIn>
           </nav>
-          <HeaderAccountControls onAction={closeMobileMenu} />
+          <div className="site-header-actions">
+            <NavLink to="/join" className="button button-primary header-cta" onClick={closeMobileMenu}>
+              Get Keen
+            </NavLink>
+            <HeaderAccountControls onAction={closeMobileMenu} />
+          </div>
         </div>
       </header>
       <main className="site-main">{children}</main>
       <footer className="site-footer">
-        <div>
-          <p className="footer-title">Keen</p>
-          <p>Keen helps people find each other for spontaneous plans, events, and shared availability.</p>
+        <div className="footer-brand">
+          <NavLink to="/" className="brand-lockup" aria-label="Keen home">
+            <img src="/keen-wordmark-white.svg?v=3" alt="Keen" className="brand-wordmark" />
+          </NavLink>
+          <p>More life. Less planning.</p>
         </div>
         <div className="footer-links">
-          <a href="mailto:info@ijrhservices.co.uk">info@ijrhservices.co.uk</a>
-          <NavLink to="/data-deletion">Data deletion</NavLink>
-          <span>keen-mobile-app.com</span>
+          <NavLink to="/support">Support</NavLink>
+          <NavLink to="/careers">Careers</NavLink>
+          <NavLink to="/partner">Partners</NavLink>
+          <NavLink to="/feedback">Feedback</NavLink>
+          <NavLink to="/privacy">Privacy & Safety</NavLink>
+          <NavLink to="/data-deletion">Account Deletion</NavLink>
+          <NavLink to="/terms">Terms</NavLink>
+          <a href="mailto:support@keen-mobile-app.com">support@keen-mobile-app.com</a>
         </div>
+        <p className="footer-small">© {new Date().getFullYear()} Keen Mobile App</p>
       </footer>
     </div>
   );
