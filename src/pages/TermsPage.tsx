@@ -5,7 +5,7 @@ export function TermsPage() {
         <p className="eyebrow">Terms</p>
         <h2>Terms of use</h2>
         <p>
-          This is starter terms content for Keen. Replace it with final legal text before production launch.
+          This is starter terms content for Kayda. Replace it with final legal text before production launch.
         </p>
       </section>
 

@@ -1,4 +1,4 @@
-/* KEEN Partner Portal Styles */
+/* KAYDA Partner Portal Styles */
 
 .partner-portal {
   background: radial-gradient(circle at top left, rgba(255, 122, 45, 0.14), transparent 24%), #040507;
@@ -696,7 +696,7 @@
   }
 }
 
-/* KEEN brand alignment */
+/* KAYDA brand alignment */
 .partner-portal {
   --partner-bg: #050505;
   --partner-panel: rgba(255, 253, 247, 0.08);

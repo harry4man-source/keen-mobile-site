@@ -1,12 +1,12 @@
 # keen-mobile-site
 
-Static React + TypeScript website for the Keen mobile app.
+Static React + TypeScript website for the Kayda mobile app.
 
 ## Pages
 
 - `/` home / marketing
 - `/support` support page for App Store Connect
-- `/feedback` feedback capture page backed by the Keen API
+- `/feedback` feedback capture page backed by the Kayda API
 - `/privacy` privacy policy
 - `/terms` terms of use
 - `/account` signed-in user account management powered by Clerk

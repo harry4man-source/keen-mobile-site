@@ -1,11 +1,11 @@
-import { KEEN_POINTS_POLICY } from './points';
+import { KAYDA_POINTS_POLICY } from './points';
 
-export const KEEN_PREMIUM_POLICY = {
+export const KAYDA_PREMIUM_POLICY = {
   monthlyPriceGBP: 3.99,
   annualPriceGBP: 36,
   monthlyBonusPoints: 200,
-  freePointsPerPound: KEEN_POINTS_POLICY.freePointsPerPound,
-  premiumPointsPerPound: KEEN_POINTS_POLICY.premiumPointsPerPound,
+  freePointsPerPound: KAYDA_POINTS_POLICY.freePointsPerPound,
+  premiumPointsPerPound: KAYDA_POINTS_POLICY.premiumPointsPerPound,
   discoveryPriorityEnabled: true,
   premiumThemesEnabled: true,
   premiumAvatarsEnabled: true,
@@ -22,7 +22,7 @@ export type PremiumStatus =
   | 'expired';
 
 export const annualSavingGBP = Number(
-  (KEEN_PREMIUM_POLICY.monthlyPriceGBP * 12 - KEEN_PREMIUM_POLICY.annualPriceGBP).toFixed(2),
+  (KAYDA_PREMIUM_POLICY.monthlyPriceGBP * 12 - KAYDA_PREMIUM_POLICY.annualPriceGBP).toFixed(2),
 );
 
 export function readPremiumState(metadata: Record<string, unknown> | undefined) {

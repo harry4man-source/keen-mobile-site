@@ -63,7 +63,7 @@ const FEATURE_QUESTIONS: FeatureQuestions[] = [
   {
     feature: 'Walkthrough / onboarding',
     questions: [
-      question('onboarding-understand', 'After the walkthrough, did you understand what KEEN is for?', ['Yes', 'Somewhat', 'No'], 'onboarding/sign up', 'value', ['Yes'], ['No'], ['Somewhat']),
+      question('onboarding-understand', 'After the walkthrough, did you understand what KAYDA is for?', ['Yes', 'Somewhat', 'No'], 'onboarding/sign up', 'value', ['Yes'], ['No'], ['Somewhat']),
       question('onboarding-unclear', 'Did the walkthrough leave any feature unclear?', ['No', 'A little', 'Yes'], 'onboarding/sign up', 'friction', ['No'], ['Yes'], ['A little']),
     ],
   },
@@ -91,9 +91,9 @@ const FEATURE_QUESTIONS: FeatureQuestions[] = [
     ],
   },
   {
-    feature: 'Activity preferences / What are you KEEN for',
+    feature: 'Activity preferences / What are you KAYDA for',
     questions: [
-      question('keen-for-easy', 'Was it easy to choose what you are KEEN for?', ['Yes', 'Somewhat', 'No'], 'activity preferences', 'usability', ['Yes'], ['No'], ['Somewhat']),
+      question('keen-for-easy', 'Was it easy to choose what you are KAYDA for?', ['Yes', 'Somewhat', 'No'], 'activity preferences', 'usability', ['Yes'], ['No'], ['Somewhat']),
       question('keen-for-relevant', 'Did the activity options feel relevant to what you actually do socially?', ['Yes', 'Somewhat', 'No'], 'activity preferences', 'value', ['Yes'], ['No'], ['Somewhat']),
       question('keen-for-category', 'Which activity category needs improving most?', ['Active', 'Food & drink', 'Creative', 'Entertainment', 'Explore', 'Other', 'None'], 'activity preferences', 'value'),
     ],
@@ -102,7 +102,7 @@ const FEATURE_QUESTIONS: FeatureQuestions[] = [
     feature: 'Create event page',
     questions: [
       question('create-event-clear', 'Was it clear how to create a plan/event?', ['Yes', 'Somewhat', 'No'], 'event creation/planning', 'usability', ['Yes'], ['No'], ['Somewhat']),
-      question('create-event-personal-use', 'Would you personally create a plan using KEEN?', ['Yes', 'Maybe', 'No'], 'event creation/planning', 'market_fit', ['Yes'], [], ['Maybe'], ['No']),
+      question('create-event-personal-use', 'Would you personally create a plan using KAYDA?', ['Yes', 'Maybe', 'No'], 'event creation/planning', 'market_fit', ['Yes'], [], ['Maybe'], ['No']),
     ],
   },
   {
@@ -135,16 +135,16 @@ const FEATURE_QUESTIONS: FeatureQuestions[] = [
   {
     feature: 'Overall product / market fit',
     questions: [
-      question('market-repeat-use', 'After testing KEEN, would you be likely to use it again?', ['Yes', 'Maybe', 'No'], 'market fit', 'market_fit', ['Yes'], [], ['Maybe'], ['No']),
-      question('market-recommend-friend', 'Would you recommend KEEN to a friend if it worked well?', ['Yes', 'Maybe', 'No'], 'market fit', 'market_fit', ['Yes'], ['No'], ['Maybe']),
-      question('market-extra-feature', 'What extra feature would make you more likely to use KEEN?', ['Better filters', 'More people nearby', 'Friend invites', 'Stronger safety controls', 'Better event suggestions', 'Rewards or points', 'Other'], 'market fit', 'market_fit'),
+      question('market-repeat-use', 'After testing KAYDA, would you be likely to use it again?', ['Yes', 'Maybe', 'No'], 'market fit', 'market_fit', ['Yes'], [], ['Maybe'], ['No']),
+      question('market-recommend-friend', 'Would you recommend KAYDA to a friend if it worked well?', ['Yes', 'Maybe', 'No'], 'market fit', 'market_fit', ['Yes'], ['No'], ['Maybe']),
+      question('market-extra-feature', 'What extra feature would make you more likely to use KAYDA?', ['Better filters', 'More people nearby', 'Friend invites', 'Stronger safety controls', 'Better event suggestions', 'Rewards or points', 'Other'], 'market fit', 'market_fit'),
     ],
   },
   {
     feature: 'Brand / design',
     questions: [
-      question('brand-look-feel', 'How would you rate the overall look and feel of KEEN?', ['Distinctive and appealing', 'Good but could be sharper', 'Neutral', 'Not quite my style'], 'user interface/design', 'design', ['Distinctive and appealing'], ['Not quite my style'], ['Good but could be sharper', 'Neutral']),
-      question('brand-social-comfort', 'Does KEEN feel like an app you would be comfortable being seen using?', ['Yes', 'Maybe', 'No'], 'user interface/design', 'design', ['Yes'], ['No'], ['Maybe']),
+      question('brand-look-feel', 'How would you rate the overall look and feel of KAYDA?', ['Distinctive and appealing', 'Good but could be sharper', 'Neutral', 'Not quite my style'], 'user interface/design', 'design', ['Distinctive and appealing'], ['Not quite my style'], ['Good but could be sharper', 'Neutral']),
+      question('brand-social-comfort', 'Does KAYDA feel like an app you would be comfortable being seen using?', ['Yes', 'Maybe', 'No'], 'user interface/design', 'design', ['Yes'], ['No'], ['Maybe']),
     ],
   },
 ];
@@ -374,14 +374,14 @@ function FeedbackPageContent({ getAuthToken }: { getAuthToken: () => Promise<str
     <div className="page-stack">
       <section className="hero-card feedback-hero">
         <div className="hero-copy">
-          <p className="eyebrow">Help shape Keen</p>
+          <p className="eyebrow">Help shape Kayda</p>
           <h2>Send feedback from one dedicated page.</h2>
           <p className="lead">Choose structured questions, open feedback, or a bug report. Submissions are linked to the signed-in website user when available, otherwise any app feedback token is used as the fallback link.</p>
           {linkedUser ? (
             <p className="lead" style={{ marginTop: 12 }}>
               Sending feedback as{' '}
               <strong>
-                {[linkedUser.firstName, linkedUser.lastName].filter(Boolean).join(' ') || linkedUser.email || 'your Keen account'}
+                {[linkedUser.firstName, linkedUser.lastName].filter(Boolean).join(' ') || linkedUser.email || 'your Kayda account'}
               </strong>
               .
             </p>
@@ -390,8 +390,8 @@ function FeedbackPageContent({ getAuthToken }: { getAuthToken: () => Promise<str
         <div className="hero-panel">
           <div className="showcase-card showcase-card-primary">
             <span>Connected feedback</span>
-            <strong>Keen website to Keen app backend</strong>
-            <p>Feedback from this page is sent directly into Keen so the product team can review issues, suggestions, and screenshots in one place.</p>
+            <strong>Kayda website to Kayda app backend</strong>
+            <p>Feedback from this page is sent directly into Kayda so the product team can review issues, suggestions, and screenshots in one place.</p>
           </div>
           <div className="showcase-grid">
             <div className="mini-card accent-active"><span>Mode</span><strong>Structured</strong></div>
@@ -407,21 +407,21 @@ function FeedbackPageContent({ getAuthToken }: { getAuthToken: () => Promise<str
           <>
             <div className="form-heading" style={{ marginBottom: '32px', textAlign: 'center' }}>
               <p className="eyebrow">Feedback</p>
-              <h2>Help improve KEEN</h2>
+              <h2>Help improve KAYDA</h2>
               <p className="lead" style={{ maxWidth: '500px', margin: '12px auto 0' }}>
-                Your feedback helps us improve KEEN before wider release.
+                Your feedback helps us improve KAYDA before wider release.
               </p>
             </div>
             <div className="quick-actions-grid">
               <button className="quick-action-card" type="button" onClick={() => switchMode('open')} style={{ cursor: 'pointer', textAlign: 'left' }}>
                 <div className="quick-action-icon">💬</div>
                 <h3>General feedback</h3>
-                <p>Tell us what is working, what is not, or what would make KEEN better.</p>
+                <p>Tell us what is working, what is not, or what would make KAYDA better.</p>
               </button>
               <button className="quick-action-card" type="button" onClick={() => switchMode('structured')} style={{ cursor: 'pointer', textAlign: 'left' }}>
                 <div className="quick-action-icon">🎯</div>
                 <h3>Feature feedback</h3>
-                <p>Share thoughts on a specific page or feature in KEEN.</p>
+                <p>Share thoughts on a specific page or feature in KAYDA.</p>
               </button>
               <button className="quick-action-card" type="button" onClick={() => switchMode('bug')} style={{ cursor: 'pointer', textAlign: 'left' }}>
                 <div className="quick-action-icon">🐛</div>
@@ -459,7 +459,7 @@ function FeedbackPageContent({ getAuthToken }: { getAuthToken: () => Promise<str
           <form className="feedback-form" onSubmit={submitStructured}>
             <div className="form-heading">
               <p className="eyebrow">Specific questions</p>
-              <h2>Which part of Keen did you use?</h2>
+              <h2>Which part of Kayda did you use?</h2>
             </div>
             <label htmlFor="feature-select">Page or feature</label>
             <select id="feature-select" value={feature} onChange={(event) => { setFeature(event.target.value); setAnswers({}); }} required>
@@ -573,7 +573,7 @@ function FeedbackPageContent({ getAuthToken }: { getAuthToken: () => Promise<str
         {confirmed ? (
           <div className="confirmation" role="status">
             <strong>Thank you.</strong>
-            <span>Your feedback has been sent to the Keen team.</span>
+            <span>Your feedback has been sent to the Kayda team.</span>
           </div>
         ) : null}
       </section>

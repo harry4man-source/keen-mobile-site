@@ -5,16 +5,16 @@ export function DataDeletionPage() {
         <p className="eyebrow">Account</p>
         <h2>Delete your account and data</h2>
         <p>
-          You have complete control over your KEEN account. This page explains how to delete your account and what data is removed.
+          You have complete control over your KAYDA account. This page explains how to delete your account and what data is removed.
         </p>
       </section>
 
       <section className="content-card">
         <p className="section-kicker">Delete from the app</p>
         <h3>Fastest way to delete</h3>
-        <p>The easiest way to delete your account is directly from within KEEN:</p>
+        <p>The easiest way to delete your account is directly from within KAYDA:</p>
         <ol className="ordered-list">
-          <li>Open KEEN and sign in to your account</li>
+          <li>Open KAYDA and sign in to your account</li>
           <li>Go to your profile and open account settings</li>
           <li>Choose <strong>Delete account</strong></li>
           <li>Follow the confirmation steps</li>
@@ -47,7 +47,7 @@ export function DataDeletionPage() {
             Email <a href="mailto:support@keen-mobile-app.com">support@keen-mobile-app.com</a> with:
           </p>
           <ul>
-            <li>The email address connected to your KEEN account</li>
+            <li>The email address connected to your KAYDA account</li>
             <li>A request to delete your account and data</li>
           </ul>
           <p style={{ marginTop: '12px', fontSize: '13px', color: 'var(--muted)' }}>

@@ -224,7 +224,7 @@ export function AdminFeedbackDashboard() {
           <p className="section-kicker accent-active">Admin dashboard</p>
           <h2>Review live feedback trends and export a working report.</h2>
           <p className="lead">
-            This view pulls together structured answers, open feedback, and bug reports from the Keen website into
+            This view pulls together structured answers, open feedback, and bug reports from the Kayda website into
             one review surface.
           </p>
         </div>

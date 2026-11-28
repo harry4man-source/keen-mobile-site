@@ -5,14 +5,14 @@ export function SupportPage() {
     <div className="page-stack">
       <section className="content-card hero-subcard">
         <p className="eyebrow">Support</p>
-        <h2>How to get help with KEEN</h2>
+        <h2>How to get help with KAYDA</h2>
         <p>Find answers to common questions, report issues, or contact our support team. We aim to get back within 48 hours.</p>
       </section>
 
       <section className="support-categories">
         <article className="support-category-card">
           <h3>Account & Sign-up</h3>
-          <p>Getting started with KEEN, sign-in issues, or account settings.</p>
+          <p>Getting started with KAYDA, sign-in issues, or account settings.</p>
           <ul>
             <li>Creating your account</li>
             <li>Signing in and password reset</li>
@@ -73,15 +73,15 @@ export function SupportPage() {
         <div className="faq-list">
           <article>
             <h4>How do I show friends when I'm free?</h4>
-            <p>Open KEEN, set your availability, and choose who can see it. Your friends can then spot times that overlap and start a plan.</p>
+            <p>Open KAYDA, set your availability, and choose who can see it. Your friends can then spot times that overlap and start a plan.</p>
           </article>
           <article>
             <h4>Can I control who sees my location?</h4>
-            <p>Yes. KEEN is designed around permission-based sharing, so you can manage location and visibility settings from the app.</p>
+            <p>Yes. KAYDA is designed around permission-based sharing, so you can manage location and visibility settings from the app.</p>
           </article>
           <article>
             <h4>What should I do if notifications are not arriving?</h4>
-            <p>Check that notifications are enabled for KEEN in your phone settings, then confirm your in-app notification preferences.</p>
+            <p>Check that notifications are enabled for KAYDA in your phone settings, then confirm your in-app notification preferences.</p>
           </article>
           <article>
             <h4>How do I report a bug or send feedback?</h4>

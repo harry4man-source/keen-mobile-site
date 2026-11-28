@@ -13,10 +13,10 @@ export function JoinPage() {
     <div className="page-stack join-page">
       <section className="join-hero">
         <div className="join-copy">
-          <p className="section-kicker">Get Keen</p>
-          <h2>Create your account, then get Keen.</h2>
+          <p className="section-kicker">Get Kayda</p>
+          <h2>Create your account, then get Kayda.</h2>
           <p>
-            Sign up for Keen on the web, then scan the QR code to open the app download page on your phone.
+            Sign up for Kayda on the web, then scan the QR code to open the app download page on your phone.
           </p>
           <div className="join-actions">
             {hasClerkAuth ? (
@@ -24,7 +24,7 @@ export function JoinPage() {
                 <SignedOut>
                   <SignUpButton mode="modal" forceRedirectUrl="/account">
                     <button type="button" className="button button-primary">
-                      Get Keen
+                      Get Kayda
                     </button>
                   </SignUpButton>
                 </SignedOut>
@@ -36,21 +36,21 @@ export function JoinPage() {
               </>
             ) : (
               <Link className="button button-primary" to="/account">
-                Get Keen
+                Get Kayda
               </Link>
             )}
             <a className="button button-secondary" href={APP_STORE_URL} target="_blank" rel="noreferrer">
-              Get Keen
+              Get Kayda
             </a>
           </div>
         </div>
-        <div className="join-download-card" aria-label="Keen app download QR code">
+        <div className="join-download-card" aria-label="Kayda app download QR code">
           <div className="qr-frame">
-            <img src={qrCodeUrl} alt="QR code linking to the Keen App Store download" />
+            <img src={qrCodeUrl} alt="QR code linking to the Kayda App Store download" />
           </div>
           <div>
             <span>Scan to download</span>
-            <strong>Keen on the App Store</strong>
+            <strong>Kayda on the App Store</strong>
           </div>
         </div>
       </section>

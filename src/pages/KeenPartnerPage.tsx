@@ -1,14 +1,14 @@
 import { Link } from 'react-router-dom';
 
-export function KeenPartnerPage() {
+export function KaydaPartnerPage() {
   return (
     <div className="page-stack">
       <section className="hero-card hero-card-partner">
         <div className="hero-copy">
-          <p className="eyebrow">Partner with Keen</p>
+          <p className="eyebrow">Partner with Kayda</p>
           <h2>Grow your network through integrated events and availability.</h2>
           <p className="lead">
-            Keen provides partners with opportunities to integrate with our platform, reach new audiences, and build meaningful connections. We're looking for strategic partnerships that align with our mission of making spontaneous planning effortless.
+            Kayda provides partners with opportunities to integrate with our platform, reach new audiences, and build meaningful connections. We're looking for strategic partnerships that align with our mission of making spontaneous planning effortless.
           </p>
           <div className="hero-actions">
             <a className="button button-primary" href="mailto:partners@keen-mobile-app.com">
@@ -23,7 +23,7 @@ export function KeenPartnerPage() {
           <div className="showcase-card showcase-card-primary">
             <span>Partnership</span>
             <strong>Strategic Growth</strong>
-            <p>Collaborate with Keen to expand reach and create value for our mutual audiences.</p>
+            <p>Collaborate with Kayda to expand reach and create value for our mutual audiences.</p>
           </div>
           <div className="showcase-grid">
             <div className="mini-card accent-explore">
@@ -49,7 +49,7 @@ export function KeenPartnerPage() {
       <section className="grid grid-three grid-partner-features">
         <div className="card">
           <h3>API Integration</h3>
-          <p>Access our powerful API to integrate Keen events and availability into your platform.</p>
+          <p>Access our powerful API to integrate Kayda events and availability into your platform.</p>
         </div>
         <div className="card">
           <h3>Marketing Support</h3>

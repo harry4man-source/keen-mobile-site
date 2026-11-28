@@ -2,7 +2,7 @@
 
 This branch contains a working frontend, but several paths deliberately fall back
 to local or preview behaviour. Complete the checklist below before treating the
-site as connected to the live Keen app and backend.
+site as connected to the live Kayda app and backend.
 
 ## 1. Configure production environment variables
 

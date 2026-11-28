@@ -80,16 +80,16 @@ const businessTypes: BusinessType[] = [
 
 const faqData = [
   {
-    q: 'What does KEEN charge for?',
-    a: 'KEEN\'s pilot models are based on agreed, measurable outcomes such as verified group check-ins, confirmed bookings or tracked ticket sales. Your exact setup is confirmed before activation.'
+    q: 'What does KAYDA charge for?',
+    a: 'KAYDA\'s pilot models are based on agreed, measurable outcomes such as verified group check-ins, confirmed bookings or tracked ticket sales. Your exact setup is confirmed before activation.'
   },
   {
     q: 'Do I pay for impressions?',
-    a: 'No. Ordinary impressions are shown for context but are not charged during the KEEN Partner Pilot.'
+    a: 'No. Ordinary impressions are shown for context but are not charged during the KAYDA Partner Pilot.'
   },
   {
     q: 'How do check-ins work?',
-    a: 'Check-ins are verified through QR codes or partner links after a customer arrives. KEEN only charges for verified activity.'
+    a: 'Check-ins are verified through QR codes or partner links after a customer arrives. KAYDA only charges for verified activity.'
   },
   {
     q: 'Can I set a monthly cap?',
@@ -97,7 +97,7 @@ const faqData = [
   },
   {
     q: 'Can I choose when my offer runs?',
-    a: 'Yes. KEEN supports selected days, times and off-peak windows so your offer fits your trading schedule.'
+    a: 'Yes. KAYDA supports selected days, times and off-peak windows so your offer fits your trading schedule.'
   },
   {
     q: 'What if a booking is cancelled?',
@@ -113,11 +113,11 @@ const faqData = [
   },
   {
     q: 'Do I need a booking system?',
-    a: 'You do not need a specific booking system. KEEN can work with your existing website, booking link or QR check-in setup.'
+    a: 'You do not need a specific booking system. KAYDA can work with your existing website, booking link or QR check-in setup.'
   },
   {
-    q: 'Is KEEN available outside London?',
-    a: 'This pilot is shaped around London venues and activity providers. KEEN may expand to other cities after the pilot phase.'
+    q: 'Is KAYDA available outside London?',
+    a: 'This pilot is shaped around London venues and activity providers. KAYDA may expand to other cities after the pilot phase.'
   }
 ];
 
@@ -140,10 +140,10 @@ export function PartnerPortal() {
         <section className="hero kp-section" id="hero">
           <div className="hero-inner">
             <div className="hero-copy">
-              <p className="eyebrow">KEEN Partner Pilot</p>
+              <p className="eyebrow">KAYDA Partner Pilot</p>
               <h1>Turn local plans into real customers.</h1>
               <p className="lead">
-                KEEN puts your venue in front of groups while they are deciding where to go. You only pay for agreed results — such
+                KAYDA puts your venue in front of groups while they are deciding where to go. You only pay for agreed results — such
                 as a confirmed booking or a verified group visit.
               </p>
               <p className="trust-line">
@@ -151,10 +151,10 @@ export function PartnerPortal() {
               </p>
               <div className="hero-ctas">
                 <button className="btn btn-primary" onClick={() => setShowApplication(true)}>
-                  Apply for the KEEN Partner Pilot
+                  Apply for the KAYDA Partner Pilot
                 </button>
                 <button className="btn btn-outline" onClick={() => handleScroll('how')}>
-                  How KEEN works
+                  How KAYDA works
                 </button>
               </div>
               <div className="hero-notes">
@@ -181,13 +181,13 @@ export function PartnerPortal() {
 
         {/* How it Works */}
         <section className="kp-section kp-card-panel" id="how">
-          <h2>How KEEN works for partners</h2>
+          <h2>How KAYDA works for partners</h2>
           <p className="muted">Every partner pilot is reviewed and shaped around your venue, offer and trading hours.</p>
           <div className="steps-grid" role="list">
             <article className="step" role="listitem">
               <div className="step-num">1</div>
               <h3>Get seen at the right moment</h3>
-              <p>KEEN recommends your venue when local groups are choosing what to do.</p>
+              <p>KAYDA recommends your venue when local groups are choosing what to do.</p>
             </article>
             <article className="step" role="listitem">
               <div className="step-num">2</div>
@@ -213,7 +213,7 @@ export function PartnerPortal() {
             <div>
               <h2>What does your business help people do?</h2>
               <p className="muted">
-                Choose your category to see a typical KEEN pilot setup, suggested customer perks and indicative pricing.
+                Choose your category to see a typical KAYDA pilot setup, suggested customer perks and indicative pricing.
               </p>
             </div>
             <button className="btn btn-ghost" onClick={() => handleScroll('pilot-pricing')}>
@@ -242,7 +242,7 @@ export function PartnerPortal() {
 
         {/* Pricing */}
         <section className="kp-section" id="pilot-pricing">
-          <h2>Typical KEEN Pilot Setup</h2>
+          <h2>Typical KAYDA Pilot Setup</h2>
           <p className="muted">
             Every pilot is shaped around your venue, customer offer and quieter trading periods. We'll confirm the final setup after
             reviewing your application.
@@ -268,7 +268,7 @@ export function PartnerPortal() {
             </div>
           ) : (
             <div className="pricing-placeholder card">
-              <strong>Pick a category above to preview the most relevant KEEN pilot setup.</strong>
+              <strong>Pick a category above to preview the most relevant KAYDA pilot setup.</strong>
               <p>Once you choose a category, we'll show the matching pricing example and let you apply immediately for the pilot.</p>
             </div>
           )}
@@ -298,7 +298,7 @@ export function PartnerPortal() {
             <div className="modal-content">
               <button className="modal-close" onClick={() => setShowApplication(false)}>×</button>
               <h2>Tell us about your business</h2>
-              <p className="muted">This pilot application helps KEEN review fit, location and offer potential.</p>
+              <p className="muted">This pilot application helps KAYDA review fit, location and offer potential.</p>
               <form className="application-form">
                 <div className="form-grid">
                   <div className="form-card">

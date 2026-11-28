@@ -101,8 +101,8 @@ export function SiteLayout({ children }: PropsWithChildren) {
     <div className="site-shell">
       <header className="site-header">
         <div className="site-header-bar">
-          <NavLink to="/" className="brand-lockup" onClick={closeMobileMenu} aria-label="Keen home">
-            <img src="/keen-wordmark-white.svg?v=3" alt="Keen" className="brand-wordmark" />
+          <NavLink to="/" className="brand-lockup" onClick={closeMobileMenu} aria-label="Kayda home">
+            <img src="/kayda-wordmark.png" alt="" className="brand-wordmark" />
           </NavLink>
           <button
             type="button"
@@ -133,10 +133,10 @@ export function SiteLayout({ children }: PropsWithChildren) {
               Partners
             </NavLink>
             <NavLink to="/premium" onClick={closeMobileMenu}>
-              KEEN Premium
+              KAYDA Premium
             </NavLink>
             <NavLink to="/points" onClick={closeMobileMenu}>
-              KEEN Points
+              KAYDA Points
             </NavLink>
             <SignedIn>
               <AdminNavItem onAction={closeMobileMenu} />
@@ -144,7 +144,7 @@ export function SiteLayout({ children }: PropsWithChildren) {
           </nav>
           <div className="site-header-actions">
             <NavLink to="/join" className="button button-primary header-cta" onClick={closeMobileMenu}>
-              Get Keen
+              Get Kayda
             </NavLink>
             <HeaderAccountControls onAction={closeMobileMenu} />
           </div>
@@ -153,8 +153,8 @@ export function SiteLayout({ children }: PropsWithChildren) {
       <main className="site-main">{children}</main>
       <footer className="site-footer">
         <div className="footer-brand">
-          <NavLink to="/" className="brand-lockup" aria-label="Keen home">
-            <img src="/keen-wordmark-white.svg?v=3" alt="Keen" className="brand-wordmark" />
+          <NavLink to="/" className="brand-lockup" aria-label="Kayda home">
+            <img src="/kayda-wordmark.png" alt="" className="brand-wordmark" />
           </NavLink>
           <p>More life. Less planning.</p>
         </div>
@@ -168,7 +168,7 @@ export function SiteLayout({ children }: PropsWithChildren) {
           <NavLink to="/terms">Terms</NavLink>
           <a href="mailto:support@keen-mobile-app.com">support@keen-mobile-app.com</a>
         </div>
-        <p className="footer-small">© {new Date().getFullYear()} Keen Mobile App</p>
+        <p className="footer-small">© {new Date().getFullYear()} Kayda Mobile App</p>
       </footer>
     </div>
   );

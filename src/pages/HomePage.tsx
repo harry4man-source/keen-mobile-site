@@ -1,34 +1,9 @@
 import { Link } from 'react-router-dom';
 
-function ArrowIcon() {
-  return (
-    <svg viewBox="0 0 20 20" aria-hidden="true">
-      <path d="M4 10h12M11 5l5 5-5 5" />
-    </svg>
-  );
-}
-
 function SparkIcon() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <path d="M12 2c.8 5.7 4.3 9.2 10 10-5.7.8-9.2 4.3-10 10-.8-5.7-4.3-9.2-10-10 5.7-.8 9.2-4.3 10-10Z" />
-    </svg>
-  );
-}
-
-function RocketLaunchIcon() {
-  return (
-    <svg viewBox="0 0 120 120" role="img" aria-label="Cartoon rocket launching">
-      <path className="rocket-cloud" d="M14 96c0-8 7-14 15-13 3-10 16-14 24-7 7-8 21-4 22 7 10-2 19 5 19 15H14v-2Z" />
-      <path className="rocket-flame rocket-flame-outer" d="M57 81c7 8 7 20 0 30-7-10-7-22 0-30Z" />
-      <path className="rocket-flame rocket-flame-inner" d="M57 85c4 6 4 13 0 19-4-6-4-13 0-19Z" />
-      <g className="rocket-body">
-        <path d="M41 68c2-22 8-38 16-47 9 9 15 25 17 47L57 83 41 68Z" />
-        <path className="rocket-window" d="M57 36a8 8 0 1 1 0 16 8 8 0 0 1 0-16Z" />
-        <path className="rocket-fin" d="M42 60 29 75l14-2M72 60l13 15-14-2" />
-        <path className="rocket-stripe" d="M44 61h27" />
-      </g>
-      <path className="rocket-star" d="m91 23 2 6 6 2-6 2-2 6-2-6-6-2 6-2 2-6ZM24 35l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5 1.5-4Z" />
     </svg>
   );
 }
@@ -43,25 +18,25 @@ export function HomePage() {
         <div className="home-hero-copy">
           <div className="launch-card">
             <div className="launch-rocket">
-              <RocketLaunchIcon />
+              <img src="/kayda-k-icon.png" alt="" />
             </div>
             <div className="launch-copy">
               <strong>Launching first in London</strong>
               <p>Be part of our founding community and help to shape the app.</p>
             </div>
           </div>
-          <h2>
-            <span className="headline-main">Less screen time, more</span>
-            <span className="headline-accent">KEEN time</span>
-          </h2>
+          <h1 className="kayda-hero-title">
+            <span>If “made it out</span>
+            <span>the group chat”</span>
+            <span className="headline-accent">was an app.</span>
+          </h1>
           <p className="home-hero-lead">
-            Keen turns “we should do something” into a real plan. See who’s free, find something nearby,
+            Kayda turns “we should do something” into a real plan. See who’s free, find something nearby,
             and bring your people together—without the endless back-and-forth.
           </p>
           <div className="hero-actions home-hero-actions">
             <Link className="button button-primary button-large" to="/join">
-              Get Keen
-              <ArrowIcon />
+              Get Kayda
             </Link>
             <a className="button button-quiet button-large" href="#how-it-works">
               See how it works
@@ -81,18 +56,27 @@ export function HomePage() {
           </div>
         </div>
 
-        <div className="product-visual app-screen-hero">
-          <img src="/keen-map-screenshot.jpg" alt="Keen map showing nearby friends across London" />
+        <div className="product-visual hero-product-stage">
+          <div className="hero-k-badge">
+            <img src="/kayda-k-icon.png" alt="Kayda colourful K icon" />
+          </div>
+          <div className="app-screen-hero">
+            <img src="/keen-map-screenshot.jpg" alt="Kayda map showing nearby friends across London" />
+            <span className="hero-screen-brand" aria-hidden="true">
+              <img src="/kayda-wordmark.png" alt="" />
+            </span>
+          </div>
+          <div className="hero-plan-chip">Tonight · 7:30 · Shoreditch</div>
         </div>
       </section>
 
-      <section className="brand-strip" aria-label="Keen product benefits">
+      <section className="brand-strip" aria-label="Kayda product benefits">
         <span>Find your people</span>
-        <i>✦</i>
+        <img src="/kayda-k-icon.png" alt="" />
         <span>Make a plan</span>
-        <i>✦</i>
+        <img src="/kayda-k-icon.png" alt="" />
         <span>Go do the thing</span>
-        <i>✦</i>
+        <img src="/kayda-k-icon.png" alt="" />
         <span>Be more spontaneous</span>
       </section>
 
@@ -102,42 +86,55 @@ export function HomePage() {
           <h2>Making plans, made easy</h2>
         </div>
         <p className="section-intro">
-          Keen gives your social circle one simple place to share availability, discover ideas, and decide
+          Kayda gives your social circle one simple place to share availability, discover ideas, and decide
           what’s happening.
         </p>
+        <div className="kayda-colour-rhythm" aria-hidden="true">
+          <span />
+          <span />
+          <span />
+          <span />
+          <span />
+        </div>
       </section>
 
       <section className="bento-grid">
         <article className="bento-card bento-card-large bento-yellow">
+          <img className="bento-k-mark" src="/kayda-k-icon.png" alt="" />
           <div className="bento-copy">
             <span className="bento-number">01</span>
             <h3>See who’s up for it.</h3>
             <p>Share when you’re free and instantly spot the friends who match your energy.</p>
           </div>
           <div className="app-screen-frame">
-            <img src="/keen-availability-screen.jpg" alt="Keen availability screen showing when friends are free" loading="lazy" />
+            <img src="/keen-availability-screen.jpg" alt="Kayda availability screen showing when friends are free" loading="lazy" />
           </div>
         </article>
 
         <article className="bento-card bento-dark">
+          <img className="bento-k-mark" src="/kayda-k-icon.png" alt="" />
           <div className="bento-copy">
             <span className="bento-number">02</span>
             <h3>Find your next thing.</h3>
             <p>From a quick coffee to a big night out, discover ideas that fit the moment.</p>
           </div>
-          <div className="app-screen-frame">
-            <img src="/keen-discovery-screen.jpg" alt="Keen discovery screen showing nearby people and matching activities" loading="lazy" />
+          <div className="app-screen-frame app-screen-frame-branded">
+            <img src="/keen-discovery-screen.jpg" alt="Kayda discovery screen showing nearby people and matching activities" loading="lazy" />
+            <span className="feature-screen-brand" aria-hidden="true">
+              <img src="/kayda-wordmark.png" alt="" />
+            </span>
           </div>
         </article>
 
         <article className="bento-card bento-coral">
+          <img className="bento-k-mark" src="/kayda-k-icon.png" alt="" />
           <div className="bento-copy">
             <span className="bento-number">03</span>
             <h3>Lock it in.</h3>
             <p>Invite the right people, pick the details, and get everyone out the door.</p>
           </div>
           <div className="app-screen-frame">
-            <img src="/keen-events-screen.jpg" alt="Keen events screen showing an upcoming plan and attendees" loading="lazy" />
+            <img src="/keen-events-screen.jpg" alt="Kayda events screen showing an upcoming plan and attendees" loading="lazy" />
           </div>
         </article>
       </section>
@@ -149,6 +146,9 @@ export function HomePage() {
             alt="A photo mosaic of happy adults at a pub, playing padel, taking a pottery class, hiking, dining at a restaurant, and laughing at a comedy show"
             loading="lazy"
           />
+          <div className="mosaic-wordmark" aria-hidden="true">
+            <img src="/kayda-wordmark.png" alt="" />
+          </div>
         </div>
         <div className="social-art" aria-hidden="true">
           <div className="social-ring social-ring-one" />
@@ -158,7 +158,7 @@ export function HomePage() {
           <span className="social-person person-three">A</span>
           <span className="social-person person-four">K</span>
           <div className="social-center">
-            <span>Keen</span>
+            <img src="/kayda-k-icon.png" alt="" />
           </div>
           <span className="social-bubble bubble-one">Coffee?</span>
           <span className="social-bubble bubble-two">I’m keen!</span>
@@ -167,11 +167,11 @@ export function HomePage() {
           <p className="section-kicker">Human by design</p>
           <h2>Technology that gets you off technology.</h2>
           <p>
-            Keen isn’t another feed to scroll. It’s a small nudge toward the people, places, and experiences
+            Kayda isn’t another feed to scroll. It’s a small nudge toward the people, places, and experiences
             that make life feel fuller.
           </p>
           <Link to="/privacy" className="text-link">
-            How we keep Keen safe <ArrowIcon />
+            How we keep Kayda safe
           </Link>
         </div>
       </section>
@@ -179,12 +179,13 @@ export function HomePage() {
       <section className="home-cta">
         <div className="cta-spark cta-spark-one"><SparkIcon /></div>
         <div className="cta-spark cta-spark-two"><SparkIcon /></div>
+        <img className="cta-wordmark" src="/kayda-wordmark.png" alt="Kayda" />
         <p className="section-kicker">Your next plan starts here</p>
-        <h2>So, what are you keen for?</h2>
+        <h2>See you Kayda?</h2>
         <p>Help shape a more spontaneous way to spend time with your favourite people.</p>
         <div className="hero-actions">
           <Link className="button button-ink button-large" to="/join">
-            Get Keen <ArrowIcon />
+            Get Kayda
           </Link>
           <Link className="button button-cta-secondary button-large" to="/support">
             Talk to the team

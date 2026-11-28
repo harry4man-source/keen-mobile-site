@@ -24,7 +24,7 @@ function AccountSummary() {
       <div className="account-summary-grid">
         <div className="account-summary-main">
           <p className="section-kicker accent-active">Account</p>
-          <h2>Manage your Keen website account</h2>
+          <h2>Manage your Kayda website account</h2>
           <p>
             Update your profile, email addresses, password, and connected sign-in methods from one place.
           </p>
@@ -45,7 +45,7 @@ function AccountSummary() {
           {/* <span className="account-role-label">Role</span> */}
           <strong>{formatRoleLabel(role)}</strong>
           <p>
-            Your account gives you access to Keen website sign-in, profile settings, password management, and
+            Your account gives you access to Kayda website sign-in, profile settings, password management, and
             connected login methods.
           </p>
         </div>
@@ -87,7 +87,7 @@ export function AccountPage() {
             <h3>Manage your details</h3>
             <p>
               Use these account sections to update your personal details and review the sign-in options connected
-              to your Keen website account.
+              to your Kayda website account.
             </p>
             <div className="account-sidebar-list">
               <div className="account-sidebar-item">
@@ -99,11 +99,11 @@ export function AccountPage() {
                 <span>Password, device sessions, and the sign-in methods connected to your account.</span>
               </div>
               <Link className="account-sidebar-item" to="/premium">
-                <strong>KEEN Premium</strong>
+                <strong>KAYDA Premium</strong>
                 <span>Compare memberships and manage Premium billing when available.</span>
               </Link>
               <Link className="account-sidebar-item" to="/points">
-                <strong>KEEN Points</strong>
+                <strong>KAYDA Points</strong>
                 <span>See how booking and referral rewards work.</span>
               </Link>
             </div>

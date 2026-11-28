@@ -1,9 +1,16 @@
 {
-  "name": "Keen",
-  "short_name": "Keen",
+  "name": "Kayda",
+  "short_name": "Kayda",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#10131a",
-  "theme_color": "#39d05d",
-  "icons": []
+  "background_color": "#050505",
+  "theme_color": "#050505",
+  "icons": [
+    {
+      "src": "/kayda-k-icon.png",
+      "sizes": "1536x1536",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
 }

@@ -31,7 +31,7 @@ Set these repository variables:
 - `VITE_API_BASE_URL`
 - `VITE_CLERK_PUBLISHABLE_KEY_PROD`
 
-`VITE_API_BASE_URL` should point at the Keen backend base URL that serves feedback endpoints.
+`VITE_API_BASE_URL` should point at the Kayda backend base URL that serves feedback endpoints.
 
 `VITE_CLERK_PUBLISHABLE_KEY_PROD` should come from the production Clerk instance for the website.
 

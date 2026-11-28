@@ -6,7 +6,7 @@ export function CareersPage() {
           <p className="section-kicker">Careers</p>
           <h2>Build the future of spontaneous social life.</h2>
           <p>
-            Keen is growing carefully. We are not hiring for specific roles right now, but we are always open to
+            Kayda is growing carefully. We are not hiring for specific roles right now, but we are always open to
             hearing from exceptional people who care about consumer products, thoughtful technology, and getting
             people back into the real world.
           </p>
@@ -31,7 +31,7 @@ export function CareersPage() {
           <p className="section-kicker">Customer empathy</p>
           <h3>Built around people.</h3>
           <p>
-            Keen is for friends making plans, venues welcoming groups, and communities becoming easier to join.
+            Kayda is for friends making plans, venues welcoming groups, and communities becoming easier to join.
           </p>
         </article>
         <article className="content-card">
